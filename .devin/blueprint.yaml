@@ -1,0 +1,28 @@
+initialize:
+  - name: Node 24
+    uses: github.com/actions/setup-node@v4
+    with:
+      node-version: "24"
+
+maintenance:
+  - name: App dependencies and Playwright browsers
+    run: |
+      cd app
+      npm install
+      npx playwright install --with-deps chromium webkit
+
+knowledge:
+  - name: check
+    contents: |
+      cd app && npm run check
+      Format, lint, types, unit tests and the three rule scripts (tokens only, banned words, file length).
+  - name: test
+    contents: |
+      cd app && npm run test
+      cd app && npm run test:e2e   (Playwright, Chromium and WebKit)
+  - name: build
+    contents: |
+      cd app && npm run build
+  - name: dev
+    contents: |
+      cd app && npm run dev   (demo platform on http://localhost:5173)

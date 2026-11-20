@@ -93,7 +93,7 @@ You need macOS 13 or later on Apple silicon or Intel, and Xcode or the Command L
    - **Bridge** says "Replied pong in N ms from macOS" and your macOS version. That is thing 2.
 
 5. Click **List tabs**. macOS asks "“Seoul Spike” wants access to control “Safari”" with the sentence "Seoul reads the titles and addresses of open tabs so they can be sorted into spaces. Nothing is sent off this Mac." Click Allow. The same prompt comes for Chrome. Click Allow. The page then shows "Safari, N tabs" and "Chrome, N tabs", one card per tab with its title and address. That is thing 3. Click List tabs again and it answers without prompts in well under a second.
-6. Optional, the refusal state: in System Settings, Privacy and Security, Automation, turn off Safari under Seoul Spike, then click List tabs. Safari shows "Safari tabs are not allowed. Turn on Safari for Seoul Spike in System Settings, Privacy and Security, Automation." Turn it back on afterwards.
+6. Optional, the refusal state: in System Settings, Privacy and Security, Automation, turn off Safari under Seoul Spike. macOS asks for your login password to change the switch. Then click List tabs. Safari shows "Safari tabs are not allowed. Turn on Safari for Seoul Spike in System Settings, Privacy and Security, Automation." Turn it back on afterwards.
 7. Optional, the same checks without clicking: quit the app and run `./check.sh`. It opens the app, runs all three through the bridge, quits and prints the result as JSON.
 8. To see the prompts again later: `tccutil reset AppleEvents app.seoul.spike-mac`.
 
