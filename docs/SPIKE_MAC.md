@@ -48,6 +48,11 @@ Every state was seen on this machine and has its own sentence on the page:
 | not asked | never asked, read with `--no-ask` | -1744 `errAEEventWouldRequireUserConsent` |
 | refused | Don't Allow on both prompts | -1743 `errAEEventNotPermitted` |
 | read | Allow on both prompts | 0 |
+| read, 0 tabs | Chrome running with every window closed | 0 |
+
+### Screenshots
+
+`./check.sh --no-ask --size 1440x900 --snapshot <file.png>` runs the checks in a window of that size and saves the page at exactly that size. The four in `artifacts/screens/` are `spike-mac-1440x900-light.png`, `spike-mac-1440x900-dark.png`, `spike-mac-375x812-light.png` and `spike-mac-375x812-dark.png`. The spike page has no reference picture in `design/reference/`.
 
 ## Findings for S23 and S25
 
