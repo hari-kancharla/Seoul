@@ -1,0 +1,52 @@
+{
+  "measuredAt": "2026-11-20T15:25:19.822Z",
+  "machine": {
+    "cpus": 8,
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "memoryGb": 31,
+    "platform": "linux 6.8.0-1060-aws"
+  },
+  "browser": "chromium 159.0.8154.6 headless",
+  "note": "Headless Chromium paces frames at 60 Hz, so 16.7ms is the floor. cpuSlowdown4 runs the same pass with the CPU slowed 4 times so the work shows above that floor.",
+  "nodes": 2000,
+  "viewport": "1440x900",
+  "baseline": {
+    "version": "159.0.8154.6",
+    "cpuSlowdown": 1,
+    "visibleOnly": false,
+    "readyMs": 449,
+    "renderedNodes": 2000,
+    "viewportBefore": "transform: translate(0px, 0px) scale(1);",
+    "viewportAfter": "transform: translate(-90px, -180px) scale(2);",
+    "frames": 514,
+    "median": 16.7,
+    "p95": 16.8,
+    "worst": 50
+  },
+  "cpuSlowdown4": {
+    "version": "159.0.8154.6",
+    "cpuSlowdown": 4,
+    "visibleOnly": false,
+    "readyMs": 1571,
+    "renderedNodes": 2000,
+    "viewportBefore": "transform: translate(0px, 0px) scale(1);",
+    "viewportAfter": "transform: translate(78px, -180px) scale(2);",
+    "frames": 541,
+    "median": 16.7,
+    "p95": 83.3,
+    "worst": 166.7
+  },
+  "onlyRenderVisibleElements": {
+    "version": "159.0.8154.6",
+    "cpuSlowdown": 1,
+    "visibleOnly": true,
+    "readyMs": 352,
+    "renderedNodes": 30,
+    "viewportBefore": "transform: translate(0px, 0px) scale(1);",
+    "viewportAfter": "transform: translate(-90px, -180px) scale(2);",
+    "frames": 490,
+    "median": 16.7,
+    "p95": 16.8,
+    "worst": 100
+  }
+}

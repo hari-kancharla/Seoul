@@ -1,0 +1,56 @@
+[
+  {
+    "ok": true,
+    "model": "onnx-community/moonshine-tiny-ONNX",
+    "loadMs": 2681.0999999999767,
+    "runs": [
+      {
+        "ms": 558.7999999999884,
+        "text": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country."
+      },
+      {
+        "ms": 484.6000000000349,
+        "text": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country."
+      },
+      {
+        "ms": 473.5,
+        "text": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country."
+      }
+    ],
+    "decodeMs": 15.699999999953434,
+    "seconds": 11,
+    "crossOriginIsolated": false,
+    "expected": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+    "wordErrors": {
+      "errors": 0,
+      "words": 22
+    }
+  },
+  {
+    "ok": true,
+    "model": "onnx-community/moonshine-base-ONNX",
+    "loadMs": 4461,
+    "runs": [
+      {
+        "ms": 1098.5999999999767,
+        "text": "And so my fellow Americans ask not what your country can do for you ask what you can do for your country"
+      },
+      {
+        "ms": 1021.7000000000116,
+        "text": "And so my fellow Americans ask not what your country can do for you ask what you can do for your country"
+      },
+      {
+        "ms": 1046.600000000035,
+        "text": "And so my fellow Americans ask not what your country can do for you ask what you can do for your country"
+      }
+    ],
+    "decodeMs": 15.099999999976717,
+    "seconds": 11,
+    "crossOriginIsolated": false,
+    "expected": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+    "wordErrors": {
+      "errors": 0,
+      "words": 22
+    }
+  }
+]

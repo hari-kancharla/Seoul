@@ -1,0 +1,162 @@
+[
+  {
+    "name": "01-plain.md",
+    "identical": true,
+    "stableOnSecondPass": true,
+    "diff": [],
+    "output": "Pick up the telescope from the shop on Saturday.\n\nAsk about the red dot finder and the spare eyepiece."
+  },
+  {
+    "name": "02-headings.md",
+    "identical": true,
+    "stableOnSecondPass": true,
+    "diff": [],
+    "output": "# Night sky\n\n## What to bring\n\n### Warm things\n\nGloves, a hat and a flask of tea."
+  },
+  {
+    "name": "03-emphasis.md",
+    "identical": true,
+    "stableOnSecondPass": true,
+    "diff": [],
+    "output": "The moon is **bright** tonight, so faint galaxies will be *hard* to see.\n\nTry ***both*** filters and note which one helps."
+  },
+  {
+    "name": "04-bullets.md",
+    "identical": true,
+    "stableOnSecondPass": true,
+    "diff": [],
+    "output": "Things to check before leaving:\n\n- Batteries\n- Star chart\n- Red torch\n- Camping chair"
+  },
+  {
+    "name": "05-ordered.md",
+    "identical": true,
+    "stableOnSecondPass": true,
+    "diff": [],
+    "output": "1. Set up the tripod on flat ground\n2. Level the mount\n3. Point north\n4. Let the mirror cool for twenty minutes"
+  },
+  {
+    "name": "06-nested.md",
+    "identical": true,
+    "stableOnSecondPass": true,
+    "diff": [],
+    "output": "- Planets\n  - Jupiter\n    - Four moons visible in binoculars\n  - Saturn\n- Deep sky\n  - Orion Nebula\n  - Andromeda"
+  },
+  {
+    "name": "07-tasks.md",
+    "identical": true,
+    "stableOnSecondPass": true,
+    "diff": [],
+    "output": "- [ ] Book the campsite\n- [x] Charge the camera\n- [ ] Print the moon map\n- [x] Pack the thermos"
+  },
+  {
+    "name": "08-links.md",
+    "identical": false,
+    "stableOnSecondPass": true,
+    "diff": [
+      "- Clear sky forecast: <https://www.cleardarksky.com>",
+      "+ Clear sky forecast: [https://www.cleardarksky.com](https://www.cleardarksky.com)"
+    ],
+    "output": "The [Hubble image gallery](https://hubblesite.org/images/gallery) has the wide field shots.\n\nClear sky forecast: [https://www.cleardarksky.com](https://www.cleardarksky.com)"
+  },
+  {
+    "name": "09-code.md",
+    "identical": true,
+    "stableOnSecondPass": true,
+    "diff": [],
+    "output": "Exposure settings that worked: `ISO 1600`, `f/2.8`, `25s`.\n\n```\nstart trails at 21:00\nstack 120 frames\n```"
+  },
+  {
+    "name": "10-quote.md",
+    "identical": true,
+    "stableOnSecondPass": true,
+    "diff": [],
+    "output": "> The nitrogen in our DNA, the calcium in our teeth, the iron in our blood were made in the interiors of collapsing stars.\n\nCarl Sagan, Cosmos"
+  },
+  {
+    "name": "11-rule.md",
+    "identical": true,
+    "stableOnSecondPass": true,
+    "diff": [],
+    "output": "Saturday\n\n---\n\nSunday"
+  },
+  {
+    "name": "12-breaks.md",
+    "identical": true,
+    "stableOnSecondPass": true,
+    "diff": [],
+    "output": "Clouds until ten  \nthen clear until three  \nthen fog"
+  },
+  {
+    "name": "13-image.md",
+    "identical": false,
+    "stableOnSecondPass": true,
+    "diff": [
+      "- ![Star trails over the temple](assets/startrails.jpg)",
+      "+ Star trails over the temple"
+    ],
+    "output": "Star trails from the hill above the temple.\n\nStar trails over the temple"
+  },
+  {
+    "name": "14-strike.md",
+    "identical": true,
+    "stableOnSecondPass": true,
+    "diff": [],
+    "output": "Meet at ~~eight~~ nine at the car park."
+  },
+  {
+    "name": "15-table.md",
+    "identical": false,
+    "stableOnSecondPass": true,
+    "diff": [
+      "- | Night | Moon | Seeing |",
+      "- | --- | --- | --- |",
+      "- | Friday | 80% | Poor |",
+      "- | Saturday | 65% | Good |",
+      "+ | Night | Moon | Seeing | | --- | --- | --- | | Friday | 80% | Poor | | Saturday | 65% | Good |"
+    ],
+    "output": "| Night | Moon | Seeing | | --- | --- | --- | | Friday | 80% | Poor | | Saturday | 65% | Good |"
+  },
+  {
+    "name": "16-mixed-list.md",
+    "identical": true,
+    "stableOnSecondPass": true,
+    "diff": [],
+    "output": "Shopping:\n\n- **Red** torch with a dimmer\n- Lens cloth, the *soft* one\n- A copy of `Turn Left at Orion`"
+  },
+  {
+    "name": "17-escapes.md",
+    "identical": false,
+    "stableOnSecondPass": true,
+    "diff": [
+      "- Magnitude 4\\*5 is not a real thing, and 2 * 3 is 6.",
+      "+ Magnitude 4\\*5 is not a real thing, and 2 \\* 3 is 6.",
+      "- Use \\_underscores\\_ in file names like moon_2026_11_20.jpg",
+      "+ Use \\_underscores\\_ in file names like moon\\_2026\\_11\\_20.jpg"
+    ],
+    "output": "Magnitude 4\\*5 is not a real thing, and 2 \\* 3 is 6.\n\nUse \\_underscores\\_ in file names like moon\\_2026\\_11\\_20.jpg"
+  },
+  {
+    "name": "18-unicode.md",
+    "identical": true,
+    "stableOnSecondPass": true,
+    "diff": [],
+    "output": "Seoul at night, 서울의 밤.\n\nTemperature −4 °C, wind 12 km/h, “clear” skies."
+  },
+  {
+    "name": "19-long.md",
+    "identical": true,
+    "stableOnSecondPass": true,
+    "diff": [],
+    "output": "# Trip plan\n\nWe leave on Friday after work and drive three hours north to the dark sky park. The campsite has a flat field with no lights and a toilet block that switches off at ten.\n\n## Friday\n\nSet up camp before sunset. If the sky is clear, start with the moon and Jupiter, then wait for the moon to set around one.\n\n## Saturday\n\nSleep in. In the afternoon walk to the observatory, which opens to visitors at four. Back at camp by seven to cook.\n\n1. Collimate the telescope\n2. Shoot star trails from the hill\n3. Try the Andromeda galaxy with the long lens\n\n- [ ] Ask the ranger about the gate code\n- [x] Download the offline map"
+  },
+  {
+    "name": "20-html.md",
+    "identical": false,
+    "stableOnSecondPass": true,
+    "diff": [
+      "- <p>Moon phase: <b>waxing gibbous</b></p>",
+      "+ Moon phase: **waxing gibbous**"
+    ],
+    "output": "Paste from a web page:\n\nMoon phase: **waxing gibbous**\n\nPlain line after the html."
+  }
+]

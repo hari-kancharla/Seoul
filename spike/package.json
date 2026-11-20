@@ -8,7 +8,8 @@
     "spike:db": "node scripts/db.ts",
     "spike:notes": "node scripts/notes.ts",
     "spike:ears": "node scripts/ears.ts",
-    "spike": "vite build && node scripts/speed.ts && node scripts/db.ts && node scripts/notes.ts && node scripts/ears.ts"
+    "spike": "vite build && node scripts/speed.ts && node scripts/db.ts && node scripts/notes.ts && node scripts/ears.ts",
+    "spike:record": "node scripts/record.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",

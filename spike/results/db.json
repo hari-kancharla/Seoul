@@ -1,0 +1,121 @@
+[
+  {
+    "browser": "chromium 159.0.8154.6",
+    "profile": "persistent",
+    "token": "t1795188191890",
+    "kept": true,
+    "steps": [
+      {
+        "path": "write 100 rows",
+        "ok": true,
+        "count": 100,
+        "tokens": [
+          "t1795188191890"
+        ],
+        "vfs": "opfs-sahpool",
+        "ms": 84.79999999998836
+      },
+      {
+        "path": "read after navigating",
+        "ok": true,
+        "count": 100,
+        "tokens": [
+          "t1795188191890"
+        ],
+        "vfs": "opfs-sahpool",
+        "ms": 50.40000000002328
+      },
+      {
+        "path": "read after reload",
+        "ok": true,
+        "count": 100,
+        "tokens": [
+          "t1795188191890"
+        ],
+        "vfs": "opfs-sahpool",
+        "ms": 48.09999999997672
+      },
+      {
+        "path": "read after quitting and relaunching the browser",
+        "ok": true,
+        "count": 100,
+        "tokens": [
+          "t1795188191890"
+        ],
+        "vfs": "opfs-sahpool",
+        "ms": 53.20000000001164
+      }
+    ]
+  },
+  {
+    "browser": "chromium",
+    "profile": "ephemeral",
+    "step": {
+      "path": "write in an ephemeral context",
+      "ok": true,
+      "count": 1,
+      "tokens": [
+        "x"
+      ],
+      "vfs": "opfs-sahpool",
+      "ms": 85.70000000001164
+    }
+  },
+  {
+    "browser": "webkit 27.2",
+    "profile": "persistent",
+    "token": "t1795188192669",
+    "kept": true,
+    "steps": [
+      {
+        "path": "write 100 rows",
+        "ok": true,
+        "count": 100,
+        "tokens": [
+          "t1795188192669"
+        ],
+        "vfs": "opfs-sahpool",
+        "ms": 69
+      },
+      {
+        "path": "read after navigating",
+        "ok": true,
+        "count": 100,
+        "tokens": [
+          "t1795188192669"
+        ],
+        "vfs": "opfs-sahpool",
+        "ms": 45
+      },
+      {
+        "path": "read after reload",
+        "ok": true,
+        "count": 100,
+        "tokens": [
+          "t1795188192669"
+        ],
+        "vfs": "opfs-sahpool",
+        "ms": 36
+      },
+      {
+        "path": "read after quitting and relaunching the browser",
+        "ok": true,
+        "count": 100,
+        "tokens": [
+          "t1795188192669"
+        ],
+        "vfs": "opfs-sahpool",
+        "ms": 53
+      }
+    ]
+  },
+  {
+    "browser": "webkit",
+    "profile": "ephemeral",
+    "step": {
+      "path": "write in an ephemeral context",
+      "ok": false,
+      "error": "UnknownError: The operation failed for an unknown transient reason (e.g. out of memory)."
+    }
+  }
+]
