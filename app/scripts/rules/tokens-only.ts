@@ -8,6 +8,7 @@ import {
   readText,
   rootFromArgs,
 } from './files.ts'
+import { namedColorsIn } from './named-colors.ts'
 
 // The one file allowed to hold literal values: it maps design/tokens.css into Tailwind.
 const tokenMap = join('src', 'styles', 'theme.css')
@@ -22,11 +23,11 @@ const patterns: { re: RegExp; what: string }[] = [
     what: 'a raw color function',
   },
   {
-    re: /\b(?:border(?:-[a-z]+)*-radius|box-shadow|font-size)\s*:\s*(?!var\()[^;}\n]+/g,
+    re: /\b(?:border(?:-[a-z]+)*-radius|box-shadow|font-size)\s*:(?!\s*var\()\s*[^;}\n]+/g,
     what: 'a literal radius, shadow or font size',
   },
   {
-    re: /\b(?:borderRadius|boxShadow|fontSize)\s*:\s*(?!['"`]var\()[^,}\n]+/g,
+    re: /\b(?:borderRadius|boxShadow|fontSize)\s*:(?!\s*['"`]var\()\s*[^,}\n]+/g,
     what: 'a literal radius, shadow or font size',
   },
   {
@@ -62,6 +63,11 @@ for (const file of sources) {
   for (const { re, what } of patterns) {
     for (const m of text.matchAll(re)) {
       findings.push({ file, line: lineAt(text, m.index), message: `${what}: ${m[0].trim()}` })
+    }
+  }
+  if (extname(file) === '.css') {
+    for (const { index, name } of namedColorsIn(text)) {
+      findings.push({ file, line: lineAt(text, index), message: `a named color: ${name}` })
     }
   }
 }

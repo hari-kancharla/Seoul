@@ -45,12 +45,22 @@ describe('tokens-only', () => {
     ['a literal shadow', 'src/a.css', '.a { box-shadow: 0 1px 2px black }\n'],
     ['a literal font size', 'src/Card.tsx', 'export const s = { fontSize: 13 }\n'],
     ['a named color', 'src/Card.tsx', `export const s = { background: 'white' }\n`],
+    ['a named color in CSS', 'src/a.css', '.a { color: white }\n'],
+    ['a named border color in CSS', 'src/a.css', '.a { border: 1px solid red }\n'],
     ['an arbitrary class', 'src/Card.tsx', clean.replace('rounded-card', 'rounded-[12px]')],
     ['an arbitrary text size', 'src/Card.tsx', clean.replace('text-card-title', 'text-[15px]')],
   ])('fails on %s', (_name, path, text) => {
     const result = run('tokens-only', project({ [path]: text }))
     expect(result.code).toBe(1)
     expect(result.out).toContain(path)
+  })
+
+  test('passes on spaced token references', () => {
+    const root = project({
+      'src/a.css': '.a { font-size: var(--x); border: 1px solid var(--hair); color: var(--ink) }\n',
+      'src/s.ts': `export const s = { fontSize: 'var(--x)', borderRadius: 'var(--radius-card)' }\n`,
+    })
+    expect(run('tokens-only', root).code).toBe(0)
   })
 
   test('allows the token map itself', () => {
@@ -76,6 +86,11 @@ describe('banned-words', () => {
     const result = run('banned-words', project({ 'src/Card.tsx': text }))
     expect(result.code).toBe(1)
     expect(result.out).toContain('src/Card.tsx:')
+  })
+
+  test('reads HTML entities as characters, not semicolons', () => {
+    const text = clean.replace('Open', 'Notes &amp; links, it&apos;s &#8217;')
+    expect(run('banned-words', project({ 'src/Card.tsx': text })).code).toBe(0)
   })
 
   test('fails on index.html text', () => {
