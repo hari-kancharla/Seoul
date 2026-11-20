@@ -6,7 +6,7 @@ Updated by the coding agent at the end of every session.
 
 Nothing is built yet. The repository holds the docs, the tokens and the reference screens.
 
-- S00: throwaway spike in `spike/`. Results in `docs/SPIKE.md`. All four choices pass. Speed baseline for the Linux build machine in `spike/results/speed-baseline.json`: 2,000 cards, median 16.7ms, worst 50.0ms.
+- S00: throwaway spike in `spike/`. Results in `docs/SPIKE.md`. All four choices pass. Speed baseline for the Linux build machine in `spike/results/speed-baseline.json`: 2,000 cards, median 16.7ms, worst 33.3ms.
 
 ## Next
 

@@ -12,13 +12,13 @@ All four pass.
 
 | Run | Cards in the DOM | Frames | Median | p95 | Worst | Ready |
 |---|---|---|---|---|---|---|
-| Baseline | 2,000 | 514 | 16.7ms | 16.8ms | 50.0ms | 449ms |
-| CPU slowed 4 times | 2,000 | 541 | 16.7ms | 83.3ms | 166.7ms | 1,571ms |
-| `onlyRenderVisibleElements` | 30 | 490 | 16.7ms | 16.8ms | 100.0ms | 352ms |
+| Baseline | 2,000 | 515 | 16.7ms | 16.7ms | 33.3ms | 411ms |
+| CPU slowed 4 times | 2,000 | 642 | 16.7ms | 66.8ms | 200.0ms | 1,911ms |
+| `onlyRenderVisibleElements` | 30 | 537 | 16.7ms | 33.2ms | 116.7ms | 355ms |
 
-The speed baseline for this machine is the first row, saved in `spike/results/speed-baseline.json`: median 16.7ms, worst 50.0ms. The median is under 50ms, so no Mac run is needed.
+The speed baseline for this machine is the first row, saved in `spike/results/speed-baseline.json`: median 16.7ms, worst 33.3ms. The median is under 50ms, so no Mac run is needed.
 
-Headless Chromium paces frames at 60 Hz, so 16.7ms is the floor and the median cannot go lower. A median of 16.7ms means most frames finished inside one frame. The run with the CPU slowed 4 times shows where the cost starts to show: the median holds and the slow tail grows. `onlyRenderVisibleElements` did not help here and doubled the worst frame, because zooming out mounts many cards at once.
+Headless Chromium paces frames at 60 Hz, so 16.7ms is the floor and the median cannot go lower. A median of 16.7ms means most frames finished inside one frame. The run with the CPU slowed 4 times shows where the cost starts to show: the median holds and the slow tail grows. `onlyRenderVisibleElements` did not help here and made the worst frame much slower, because zooming out mounts many cards at once.
 
 ## 2. SQLite on opfs-sahpool: pass
 

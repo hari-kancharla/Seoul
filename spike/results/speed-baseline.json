@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-11-20T15:25:19.822Z",
+  "measuredAt": "2026-11-20T15:31:33.745Z",
   "machine": {
     "cpus": 8,
     "cpu": "Intel(R) Xeon(R) Processor",
@@ -14,39 +14,39 @@
     "version": "159.0.8154.6",
     "cpuSlowdown": 1,
     "visibleOnly": false,
-    "readyMs": 449,
+    "readyMs": 411,
     "renderedNodes": 2000,
     "viewportBefore": "transform: translate(0px, 0px) scale(1);",
-    "viewportAfter": "transform: translate(-90px, -180px) scale(2);",
-    "frames": 514,
+    "viewportAfter": "transform: translate(-21690px, -10980px) scale(2);",
+    "frames": 515,
     "median": 16.7,
-    "p95": 16.8,
-    "worst": 50
+    "p95": 16.7,
+    "worst": 33.3
   },
   "cpuSlowdown4": {
     "version": "159.0.8154.6",
     "cpuSlowdown": 4,
     "visibleOnly": false,
-    "readyMs": 1571,
+    "readyMs": 1911,
     "renderedNodes": 2000,
     "viewportBefore": "transform: translate(0px, 0px) scale(1);",
-    "viewportAfter": "transform: translate(78px, -180px) scale(2);",
-    "frames": 541,
+    "viewportAfter": "transform: translate(-21528px, -10980px) scale(2);",
+    "frames": 642,
     "median": 16.7,
-    "p95": 83.3,
-    "worst": 166.7
+    "p95": 66.8,
+    "worst": 200
   },
   "onlyRenderVisibleElements": {
     "version": "159.0.8154.6",
     "cpuSlowdown": 1,
     "visibleOnly": true,
-    "readyMs": 352,
+    "readyMs": 355,
     "renderedNodes": 30,
     "viewportBefore": "transform: translate(0px, 0px) scale(1);",
-    "viewportAfter": "transform: translate(-90px, -180px) scale(2);",
-    "frames": 490,
+    "viewportAfter": "transform: translate(-21690px, -10980px) scale(2);",
+    "frames": 537,
     "median": 16.7,
-    "p95": 16.8,
-    "worst": 100
+    "p95": 33.2,
+    "worst": 116.7
   }
 }

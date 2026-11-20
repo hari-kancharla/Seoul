@@ -1,17 +1,10 @@
-import { Background, BackgroundVariant, ReactFlow, useNodesInitialized } from '@xyflow/react'
-import { useEffect, useMemo } from 'react'
+import { Background, BackgroundVariant, ReactFlow } from '@xyflow/react'
+import { useMemo } from 'react'
 import { CardNode } from './CardNode.tsx'
 import { makeCards } from './cards.ts'
+import { Ready } from './Ready.tsx'
 
 const nodeTypes = { card: CardNode }
-
-function Ready() {
-  const initialized = useNodesInitialized()
-  useEffect(() => {
-    if (initialized) window.__ready = true
-  }, [initialized])
-  return null
-}
 
 export function Board({ count, visibleOnly }: { count: number, visibleOnly: boolean }) {
   const { nodes, edges } = useMemo(() => makeCards(count), [count])

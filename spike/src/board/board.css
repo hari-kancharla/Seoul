@@ -1,8 +1,8 @@
 @import "../../../design/tokens.css";
 
-html, body, #root { margin: 0; height: 100%; font-family: system-ui, sans-serif; background: var(--ground); }
-.card { width: 220px; background: var(--surface); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+html, body, #root { margin: 0; height: 100%; font-family: var(--font); background: var(--ground); }
+.card { width: 220px; background: var(--surface); border-radius: var(--radius-card); box-shadow: var(--shadow); overflow: hidden; }
 .picture { height: 72px; background: var(--map-land); }
-.title { font-size: 15px; line-height: 20px; font-weight: 600; color: var(--ink); padding: 8px 12px 0; }
-.line { font-size: 13px; line-height: 18px; color: var(--ink-2); padding: 0 12px; }
-.meta { font-size: 12px; line-height: 16px; color: var(--ink-3); padding: 4px 12px 10px; }
+.title { font-weight: 600; color: var(--ink); padding: 8px 12px 0; }
+.line { color: var(--ink-2); padding: 0 12px; }
+.meta { color: var(--ink-3); padding: 4px 12px 10px; }
