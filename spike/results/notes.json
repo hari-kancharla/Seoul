@@ -88,13 +88,10 @@
   },
   {
     "name": "13-image.md",
-    "identical": false,
+    "identical": true,
     "stableOnSecondPass": true,
-    "diff": [
-      "- ![Star trails over the temple](assets/startrails.jpg)",
-      "+ Star trails over the temple"
-    ],
-    "output": "Star trails from the hill above the temple.\n\nStar trails over the temple"
+    "diff": [],
+    "output": "Star trails from the hill above the temple.\n\n![Star trails over the temple](assets/startrails.jpg)"
   },
   {
     "name": "14-strike.md",
@@ -112,9 +109,13 @@
       "- | --- | --- | --- |",
       "- | Friday | 80% | Poor |",
       "- | Saturday | 65% | Good |",
-      "+ | Night | Moon | Seeing | | --- | --- | --- | | Friday | 80% | Poor | | Saturday | 65% | Good |"
+      "+ ",
+      "+ | Night    | Moon | Seeing |",
+      "+ | -------- | ---- | ------ |",
+      "+ | Friday   | 80%  | Poor   |",
+      "+ | Saturday | 65%  | Good   |"
     ],
-    "output": "| Night | Moon | Seeing | | --- | --- | --- | | Friday | 80% | Poor | | Saturday | 65% | Good |"
+    "output": "\n| Night    | Moon | Seeing |\n| -------- | ---- | ------ |\n| Friday   | 80%  | Poor   |\n| Saturday | 65%  | Good   |\n"
   },
   {
     "name": "16-mixed-list.md",

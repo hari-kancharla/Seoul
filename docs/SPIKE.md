@@ -35,21 +35,34 @@ Each later read takes 36ms to 53ms including opening the pool. Rows survive in b
 
 One finding for later sessions: Playwright's WebKit on Linux has OPFS only with a persistent profile (`launchPersistentContext`). In an ordinary `newContext`, `navigator.storage.getDirectory()` fails with "UnknownError: The operation failed for an unknown transient reason (e.g. out of memory)". Tests that touch storage in WebKit must use a persistent profile. Safari on the Mac is still checked in S07.
 
-## 3. TipTap markdown: pass, 5 of 20 change
+## 3. TipTap markdown: pass, 4 of 20 change
 
-Extensions: StarterKit, TaskList, TaskItem (nested) and Markdown. Each note in `spike/fixtures/notes/` goes in as markdown and comes out with `getMarkdown()`, then goes through a second time. 15 of 20 come back identical. All 20 are stable on the second pass, so a note changes at most once. Full diff in `spike/results/notes-diff.md`.
+Each note in `spike/fixtures/notes/` goes in as markdown and comes out with `getMarkdown()`, then goes through a second time. 16 of 20 come back identical. All 20 are stable on the second pass, so a note changes at most once. Full diff in `spike/results/notes-diff.md`.
+
+TipTap extensions loaded, all official, MIT licensed, version 3.35.0, installed from public npm with no account, token or payment:
+
+| Package | Extensions used |
+|---|---|
+| @tiptap/core | Editor |
+| @tiptap/pm | ProseMirror, needed by core |
+| @tiptap/starter-kit | StarterKit: Document, Paragraph, Text, Heading, Bold, Italic, Strike, Underline, Code, CodeBlock, Blockquote, BulletList, OrderedList, ListItem, ListKeymap, HardBreak, HorizontalRule, Link, Dropcursor, Gapcursor, and the UndoRedo and TrailingNode helpers |
+| @tiptap/extension-list | TaskList, TaskItem (nested) |
+| @tiptap/extension-image | Image |
+| @tiptap/extension-table | TableKit: Table, TableRow, TableHeader, TableCell |
+| @tiptap/markdown | Markdown |
+
+No paid or account-gated TipTap package is used.
 
 | Note | In | Out | Cause |
 |---|---|---|---|
 | 08-links | `<https://www.cleardarksky.com>` | `[https://www.cleardarksky.com](https://www.cleardarksky.com)` | Autolinks are written as full links |
-| 13-image | `![Star trails over the temple](assets/startrails.jpg)` | `Star trails over the temple` | No image extension loaded, the image is lost |
-| 15-table | a 4 row table | all rows on one line | No table extension loaded, the table is lost |
+| 15-table | a 4 row table | the same table with padded columns and a blank line before it | Formatting only, cells unchanged |
 | 17-escapes | `2 * 3`, `moon_2026_11_20.jpg` | `2 \* 3`, `moon\_2026\_11\_20.jpg` | Extra escapes, same rendered text |
 | 20-html | `<p>Moon phase: <b>waxing gibbous</b></p>` | `Moon phase: **waxing gibbous**` | HTML becomes markdown |
 
-Headings, emphasis, bullet, ordered, nested and task lists, code, quotes, rules, hard breaks, strikethrough, Korean and other Unicode, and a long mixed note are unchanged.
+Headings, emphasis, bullet, ordered, nested and task lists, code, quotes, rules, hard breaks, images, strikethrough, Korean and other Unicode, and a long mixed note are unchanged. No content is lost in any note.
 
-For the Page part: load `@tiptap/extension-image` and `@tiptap/extension-table` or images and tables are lost. Since Seoul only reads user files this only matters for notes Seoul stores and for exports, but a note should not be saved back if its markdown would lose content.
+Before the image and table extensions were added, 13-image lost its image and 15-table collapsed onto one line. The Page part needs both.
 
 ## 4. Moonshine: pass
 

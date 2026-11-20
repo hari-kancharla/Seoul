@@ -1,5 +1,7 @@
 import { Editor } from '@tiptap/core'
+import { Image } from '@tiptap/extension-image'
 import { TaskItem, TaskList } from '@tiptap/extension-list'
+import { TableKit } from '@tiptap/extension-table'
 import { Markdown } from '@tiptap/markdown'
 import StarterKit from '@tiptap/starter-kit'
 
@@ -18,7 +20,7 @@ function roundTrip(markdown: string): string {
   document.body.append(element)
   const editor = new Editor({
     element,
-    extensions: [StarterKit, TaskList, TaskItem.configure({ nested: true }), Markdown],
+    extensions: [StarterKit, TaskList, TaskItem.configure({ nested: true }), Image, TableKit, Markdown],
     content: markdown,
     contentType: 'markdown',
   })

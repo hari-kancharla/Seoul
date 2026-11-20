@@ -27,12 +27,7 @@
 
 ### 12-breaks.md: identical
 
-### 13-image.md: changed
-
-```diff
-- ![Star trails over the temple](assets/startrails.jpg)
-+ Star trails over the temple
-```
+### 13-image.md: identical
 
 ### 14-strike.md: identical
 
@@ -43,7 +38,11 @@
 - | --- | --- | --- |
 - | Friday | 80% | Poor |
 - | Saturday | 65% | Good |
-+ | Night | Moon | Seeing | | --- | --- | --- | | Friday | 80% | Poor | | Saturday | 65% | Good |
++ 
++ | Night    | Moon | Seeing |
++ | -------- | ---- | ------ |
++ | Friday   | 80%  | Poor   |
++ | Saturday | 65%  | Good   |
 ```
 
 ### 16-mixed-list.md: identical
