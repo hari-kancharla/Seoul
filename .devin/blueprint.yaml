@@ -18,9 +18,8 @@ knowledge:
       (cd app && npm run check)
   - name: test
     contents: |
-      (cd app && npm run test)
-      # Playwright on Chromium and WebKit
-      (cd app && npm run test:e2e)
+      # Vitest, then Playwright on Chromium and WebKit
+      (cd app && npm run test && npm run test:e2e)
   - name: build
     contents: |
       (cd app && npm run build)
