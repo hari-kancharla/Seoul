@@ -23,6 +23,7 @@ Session S00 in `docs/BUILD_PLAN.md`.
 - S01: the banned words rule reads only interface text (strings, template text, JSX text and attributes, `index.html` text), not code names or comments.
 - S07: tab reads check the browser is running first and never launch it, then ask `AEDeterminePermissionToAutomateTarget`, then run AppleScript. States: not installed, not open, not asked, refused, not right now, read.
 - S07: without the Apple Events entitlement a new bundle id is refused with no prompt, while an already allowed bundle id still works. Test the entitlement on a clean account.
+- S07: the spike page takes its font sizes from the `--text-*` lines of `app/src/styles/theme.css`, which `build.sh` writes to `type.css`, so the page has no literal font sizes.
 
 ## Numbers measured by the owner on a real Mac
 

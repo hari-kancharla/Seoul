@@ -7,8 +7,8 @@ body {
   background: var(--ground);
   color: var(--ink);
   font-family: var(--font);
-  font-size: 13px;
-  line-height: 18px;
+  font-size: var(--text-ui);
+  line-height: var(--text-ui--line-height);
 }
 
 main {
@@ -18,15 +18,15 @@ main {
 }
 
 h1 {
-  font-size: 22px;
-  line-height: 28px;
+  font-size: var(--text-title-lg);
+  line-height: var(--text-title-lg--line-height);
   font-weight: 700;
   margin: 0 0 20px;
 }
 
 h2 {
-  font-size: 15px;
-  line-height: 20px;
+  font-size: var(--text-card-title);
+  line-height: var(--text-card-title--line-height);
   font-weight: 600;
   margin: 0;
 }
@@ -46,8 +46,8 @@ section {
 
 .meta {
   color: var(--ink-3);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
   font-weight: 500;
   margin: 8px 0 0;
 }
@@ -89,7 +89,7 @@ button:focus-visible {
 
 .card .url {
   color: var(--ink-3);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
   overflow-wrap: anywhere;
 }

@@ -17,7 +17,7 @@ All three pass. Nothing failed.
 ### 1. Scheme handler
 
 - `SchemeHandler` is a `WKURLSchemeHandler` registered for `seoul-spike`. The window loads `seoul-spike://app/index.html`. Files come from `Seoul Spike.app/Contents/Resources/web`, never from a `file://` URL.
-- Subresources go through the same handler: `tokens.css` (copied from `design/tokens.css` at build time), `page.css`, `app.js` and a `fetch('hello.json')` from the page. The check reads `--ground` back from the page as `#F4F3EF`, so the token file really loaded.
+- Subresources go through the same handler: `tokens.css` (copied from `design/tokens.css` at build time), `type.css` (the `--text-*` sizes from `app/src/styles/theme.css`, written at build time), `page.css`, `app.js` and a `fetch('hello.json')` from the page. The check reads `--ground` back from the page as `#F4F3EF`, so the token file really loaded.
 - The handler refuses any path that resolves outside the `web` folder and answers 404.
 - The spike page uses system fonts. Schibsted Grotesk was not shipped here, because S07 does not list it. S23 serves the real built app, font included.
 

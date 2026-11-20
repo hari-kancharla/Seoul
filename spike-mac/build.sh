@@ -14,6 +14,12 @@ cp "$BIN" "$APP/Contents/MacOS/SeoulSpike"
 cp Info.plist "$APP/Contents/Info.plist"
 cp web/* "$APP/Contents/Resources/web/"
 cp ../design/tokens.css "$APP/Contents/Resources/web/tokens.css"
+# The type scale lives in the app's Tailwind theme. Serve its --text-* sizes as plain CSS.
+{
+  echo ':root {'
+  grep -E '^[[:space:]]*--text-[a-z-]+: [0-9]' ../app/src/styles/theme.css
+  echo '}'
+} > "$APP/Contents/Resources/web/type.css"
 
 codesign --force --options runtime --timestamp=none \
   --entitlements SeoulSpike.entitlements \
