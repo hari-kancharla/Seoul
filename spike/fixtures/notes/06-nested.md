@@ -1,0 +1,7 @@
+- Planets
+  - Jupiter
+    - Four moons visible in binoculars
+  - Saturn
+- Deep sky
+  - Orion Nebula
+  - Andromeda

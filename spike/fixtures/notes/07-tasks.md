@@ -1,0 +1,4 @@
+- [ ] Book the campsite
+- [x] Charge the camera
+- [ ] Print the moon map
+- [x] Pack the thermos

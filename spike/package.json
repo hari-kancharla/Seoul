@@ -1,0 +1,34 @@
+{
+  "name": "seoul-spike",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "spike:speed": "node scripts/speed.ts",
+    "spike:db": "node scripts/db.ts",
+    "spike:notes": "node scripts/notes.ts",
+    "spike:ears": "node scripts/ears.ts",
+    "spike": "vite build && node scripts/speed.ts && node scripts/db.ts && node scripts/notes.ts && node scripts/ears.ts"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "@sqlite.org/sqlite-wasm": "3.54.1-build1",
+    "@tiptap/core": "3.35.0",
+    "@tiptap/extension-list": "3.35.0",
+    "@tiptap/markdown": "3.35.0",
+    "@tiptap/pm": "3.35.0",
+    "@tiptap/starter-kit": "3.35.0",
+    "@xyflow/react": "13.0.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "playwright": "1.65.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.8"
+  }
+}
