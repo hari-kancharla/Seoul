@@ -24,8 +24,8 @@ export const bannedWords = [
 
 const wordPattern = new RegExp(`\\b(?:${bannedWords.join('|').replace(/ /g, '\\s+')})\\b`, 'gi')
 const marks: { re: RegExp; what: string }[] = [
-  { re: /\u2014|&mdash;|\\u2014/g, what: 'an em dash' },
-  { re: /;/g, what: 'a semicolon' },
+  { re: /\u2014|&mdash;|&#8212;|&#x2014;|\\u2014/gi, what: 'an em dash' },
+  { re: /(?<!&(?:[a-zA-Z]+|#\d+|#x[0-9a-fA-F]+));/g, what: 'a semicolon' },
 ]
 
 const root = rootFromArgs(process.argv) ?? appRoot
