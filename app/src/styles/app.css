@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@import "../../../design/tokens.css";
+@import "./theme.css";
+
+html,
+body {
+  background: var(--ground);
+  color: var(--ink);
+}

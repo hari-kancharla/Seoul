@@ -1,0 +1,78 @@
+/* Maps design/tokens.css into Tailwind. The type scale comes from docs/DESIGN.md. */
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/SchibstedGrotesk.woff2") format("woff2");
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-ground: var(--ground);
+  --color-rail: var(--rail);
+  --color-surface: var(--surface);
+  --color-field: var(--field);
+  --color-frame: var(--frame);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-hair: var(--hair);
+  --color-hair-2: var(--hair-2);
+  --color-hair-3: var(--hair-3);
+  --color-pick: var(--pick);
+  --color-seg: var(--seg);
+  --color-grid: var(--grid);
+  --color-blue: var(--blue);
+  --color-green: var(--green);
+  --color-orange: var(--orange);
+  --color-pink: var(--pink);
+  --color-violet: var(--violet);
+  --color-teal: var(--teal);
+  --color-map-land: var(--map-land);
+  --color-map-park: var(--map-park);
+  --color-map-water: var(--map-water);
+  --color-map-road: var(--map-road);
+  --color-ring-bg: var(--ring-bg);
+  --color-ring-fg: var(--ring-fg);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --shadow-*: initial;
+  --shadow-card: var(--shadow);
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --blur-*: initial;
+
+  --font-*: initial;
+  --font-sans: var(--font);
+
+  --text-*: initial;
+  --text-meta: 12px;
+  --text-meta--line-height: 16px;
+  --text-ui: 13px;
+  --text-ui--line-height: 18px;
+  --text-card-title: 15px;
+  --text-card-title--line-height: 20px;
+  --text-reading: 16px;
+  --text-reading--line-height: 26px;
+  --text-title: 17px;
+  --text-title--line-height: 22px;
+  --text-title-lg: 22px;
+  --text-title-lg--line-height: 28px;
+  --text-page-title: 34px;
+  --text-page-title--line-height: 40px;
+
+  --ease-move: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* The radius tokens already use Tailwind's names, so only register them. */
+@theme inline reference {
+  --radius-*: initial;
+  --radius-card: var(--radius-card);
+  --radius-home-card: var(--radius-home-card);
+  --radius-section: var(--radius-section);
+  --radius-thumb: var(--radius-thumb);
+  --radius-button: var(--radius-button);
+}
