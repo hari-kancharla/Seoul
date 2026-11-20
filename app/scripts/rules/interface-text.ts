@@ -5,6 +5,7 @@ export type Piece = { text: string; offset: number }
 
 const beforeExpression = new Set([...'([{,;:=!&|?+-*%<>~^}'])
 const expressionKeywords = /(?:^|[^\w$])(?:return|typeof|case|do|else|in|of|yield|await|void)$/
+const typeParameters = /^<\s*[A-Za-z_$][\w$]*\s*(?:,|extends\b)/
 
 export function interfaceText(source: string, jsx: boolean): Piece[] {
   const pieces: Piece[] = []
@@ -20,6 +21,8 @@ export function interfaceText(source: string, jsx: boolean): Piece[] {
     const prev = prevSignificant()
     return prev === '' || beforeExpression.has(prev.at(-1) ?? '') || expressionKeywords.test(prev)
   }
+
+  const isGeneric = (): boolean => typeParameters.test(source.slice(i, i + 80))
 
   const quoted = (quote: string): void => {
     const start = ++i
@@ -117,7 +120,8 @@ export function interfaceText(source: string, jsx: boolean): Piece[] {
       } else if (c === '"' || c === "'") quoted(c)
       else if (c === '`') template()
       else if (c === '/' && startsExpression()) regex()
-      else if (jsx && c === '<' && /[A-Za-z>]/.test(next) && startsExpression()) element()
+      else if (jsx && c === '<' && /[A-Za-z>]/.test(next) && startsExpression() && !isGeneric())
+        element()
       else i++
     }
   }

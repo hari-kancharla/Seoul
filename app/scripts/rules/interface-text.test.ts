@@ -14,6 +14,11 @@ describe('interfaceText', () => {
     expect(texts(source)).toEqual([])
   })
 
+  test('reads strings after a generic arrow function in TSX', () => {
+    const source = `const f = <T,>(x: T) => x\nconst g = <T extends object>(x: T) => x\nconst s = 'Done'\n`
+    expect(texts(source)).toEqual(['Done'])
+  })
+
   test('reads template text but not its expressions', () => {
     // biome-ignore lint/suspicious/noTemplateCurlyInString: source text under test
     expect(texts('const t = `a ${x} b`', false)).toEqual(['a', 'b'])
