@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Seoul Home</title>
+<style>
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:block;src:url(fonts/SchibstedGrotesk.woff2) format('woff2')}
+html,body{margin:0;background:#0B0C0E}
+
+.app{position:relative;width:1440px;height:900px;box-sizing:border-box;background:#0B0C0E;color:#EEEFF1;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:13px;line-height:18px;overflow:hidden;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer;margin:0;border:none;background:transparent;padding:0}
+img{display:block}
+h1,h2,p{margin:0}
+
+
+.glass{background:rgba(44,46,52,0.74);-webkit-backdrop-filter:blur(30px) saturate(1.7);backdrop-filter:blur(30px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,0.09),0 0 0 1px rgba(255,255,255,0.08),0 14px 34px -8px rgba(0,0,0,0.75)}
+.bar{position:absolute;top:16px;display:flex;align-items:center;gap:8px;z-index:6}
+.bar.l{left:20px}
+.bar.r{right:20px}
+.bar.c{left:50%;transform:translateX(-50%)}
+.caps{display:flex;align-items:center;height:40px;border-radius:20px;padding:0 4px;gap:2px}
+.cap-b{height:32px;padding:0 13px;border-radius:16px;color:#BBBFC6;font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.cap-b.on{background:rgba(255,255,255,0.12);color:#EEEFF1;font-weight:700}
+.cap-b.ink{color:#EEEFF1}
+.cap-div{width:1px;height:16px;background:rgba(255,255,255,0.14);flex:none}
+.cap-round{width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.caps.title{padding:0 14px 0 6px;gap:9px;color:#9499A2}
+.title-th{width:28px;height:28px;border-radius:14px;object-fit:cover;flex:none}
+.title-n{font-size:16px;line-height:20px;font-weight:800;letter-spacing:-.02em;color:#EEEFF1;white-space:nowrap}
+.title-sub{font-size:14px;font-weight:600;color:#9499A2;white-space:nowrap}
+.btn{height:36px;padding:0 16px;border-radius:18px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.btn{background:rgba(255,255,255,0.07);color:#EEEFF1}
+.btn.dark{background:#EEEFF1;color:#0B0C0E}
+.btn.lg{height:44px;padding:0 22px;border-radius:22px;font-size:15px}
+.btn.on-photo{background:#FFFFFF;color:#16181B}
+.btn.on-glass{background:rgba(255,255,255,.22);color:#FFFFFF}
+
+
+.dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);height:74px;border-radius:28px;padding:0 9px;display:flex;align-items:center;gap:2px;z-index:6}
+.dock-b{position:relative;width:84px;height:58px;border-radius:19px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;line-height:13px;font-weight:600;white-space:nowrap}
+.dock-b{color:#BBBFC6}
+.dock-b.on{background:rgba(255,255,255,0.12);color:#EEEFF1}
+.dock-voice{width:100px;gap:0;color:#EEEFF1}
+.dock-voice svg{margin-top:-5px;margin-bottom:-1px}
+.fade{position:absolute;left:0;right:0;bottom:0;height:128px;background:linear-gradient(to bottom,rgba(11,12,14,0),#0B0C0E 82%);z-index:5;pointer-events:none}
+.badge{position:absolute;top:3px;left:47px;min-width:16px;height:16px;border-radius:8px;background:#EEEFF1;color:#0B0C0E;font-size:10px;line-height:16px;font-weight:700;text-align:center;padding:0 4px;box-shadow:0 0 0 2px #2C2E34}
+.badge.quiet{background:#9499A2}
+
+
+.card{position:absolute;background:#26282D;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.06),0 0 0 1px rgba(255,255,255,0.05),0 12px 26px -12px rgba(0,0,0,0.6);overflow:hidden;display:flex;flex-direction:column}
+.shot{position:absolute;display:flex;flex-direction:column}
+.ph{border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,0.12),0 16px 34px -14px rgba(0,0,0,0.85);width:100%;object-fit:cover;flex:none}
+.shot-cap{padding:10px 2px 0 2px;display:flex;flex-direction:column;gap:1px}
+.pad{padding:18px 20px 20px 20px;display:flex;flex-direction:column;gap:9px}
+.ttl{font-size:16px;line-height:20px;font-weight:700;letter-spacing:-.015em;color:#EEEFF1}
+.ttl.sm{font-size:14px;line-height:18px}
+.sub{font-size:12.5px;line-height:16px;color:#9499A2;font-weight:500;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.txt{font-size:14px;line-height:21px;color:#BBBFC6}
+.kind{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#9499A2}
+.fav{width:18px;height:18px;border-radius:5px;flex:none;background:rgba(255,255,255,0.12);color:#BBBFC6;font-size:11px;line-height:18px;font-weight:700;text-align:center}
+.check{display:flex;align-items:center;gap:10px;font-size:14px;line-height:20px;color:#EEEFF1}
+.check.done{color:#9499A2;text-decoration:line-through}
+.box{width:18px;height:18px;border-radius:9px;border:1.5px solid rgba(255,255,255,0.32);flex:none;display:flex;align-items:center;justify-content:center}
+.box.on{background:#EEEFF1;border-color:#EEEFF1;color:#26282D}
+.row{display:flex;align-items:center;gap:10px}
+.thumb{border-radius:10px;object-fit:cover;flex:none}
+.tabrow{display:flex;align-items:center;gap:10px;height:28px;font-size:14px;font-weight:500;color:#EEEFF1;white-space:nowrap;overflow:hidden}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;background:rgba(255,255,255,0.07);font-size:12.5px;font-weight:600;color:#BBBFC6;white-space:nowrap}
+.sky-t{position:absolute;left:10px;bottom:8px;font-size:11px;line-height:14px;font-weight:700;color:#16181B}
+
+
+.cover{position:absolute;border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,0.12),0 16px 34px -14px rgba(0,0,0,0.85);background:#0B0D10}
+.cover>img{width:100%;height:100%;object-fit:cover}
+.cover-scrim{position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(to bottom,rgba(8,10,12,0),rgba(8,10,12,0.62))}
+.cover-txt{position:absolute;left:22px;right:22px;bottom:18px;color:#FFFFFF;display:flex;align-items:flex-end;gap:12px}
+.cover-name{font-size:23px;line-height:27px;font-weight:800;letter-spacing:-.03em;word-spacing:.06em;white-space:nowrap}
+.cover-meta{font-size:13px;line-height:18px;font-weight:500;color:rgba(255,255,255,.82);white-space:nowrap}
+
+.hero .cover-txt{left:32px;right:28px;bottom:28px}
+.hero .cover-name{font-size:56px;line-height:58px;letter-spacing:-.045em;word-spacing:.08em}
+.hero .cover-meta{font-size:15px;line-height:22px;margin-top:6px}
+.big{font-size:64px;line-height:58px;font-weight:800;letter-spacing:-.055em}
+.jl{font-size:17px;line-height:22px;white-space:nowrap;font-weight:800;letter-spacing:-.02em}
+.sq{width:58px;height:58px;border-radius:16px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,0.12),0 16px 34px -14px rgba(0,0,0,0.85)}
+.trow{display:flex;align-items:center;gap:12px;height:54px;white-space:nowrap}
+.tdone{width:22px;height:22px;border-radius:11px;background:#EEEFF1;color:#26282D;display:flex;align-items:center;justify-content:center;flex:none}
+
+</style></head>
+<body>
+<!-- theme:light title:Home -->
+<div class="app">
+<div class="bar l"><div class="caps glass title" style="padding:0 16px 0 8px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="12" fill="#EEEFF1"></circle><circle cx="12" cy="12" r="5" stroke="#0B0C0E" stroke-width="3"></circle></svg><span class="title-n">Seoul</span></div></div>
+<div class="bar r"><div class="caps glass"><button class="cap-b ink"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M8 3v10M3 8h10"/></svg><span>New space</span></button></div></div>
+
+<section class="cover hero" style="left:140px;top:84px;width:760px;height:372px;border-radius:28px">
+<img src="img/startrails.jpg" alt="Star trails circling above a tree line">
+<div class="cover-scrim"></div>
+<div class="cover-txt">
+<div><div class="cover-name">Night sky</div><div class="cover-meta">Reopens 9 tabs, 4 files, 2 apps</div></div>
+<div style="margin-left:auto;display:flex;gap:10px"><button class="btn lg on-photo">Pick up where you left off</button></div>
+</div>
+</section>
+
+<section class="card" style="left:924px;top:84px;width:376px;height:174px;border-radius:24px;padding:22px 24px 22px 24px">
+<div style="display:flex;align-items:flex-start">
+<div class="big">14</div>
+<div style="margin-left:auto;display:flex;gap:8px"><img class="sq" src="img/temple.jpg" alt=""><img class="sq" src="img/moon.jpg" alt=""><img class="sq" src="img/coffee.jpg" alt=""></div>
+</div>
+<div style="margin-top:auto;display:flex;align-items:flex-end">
+<div><div class="jl">new, sorted into 3 spaces</div><div class="sub" style="margin-top:2px">9 tabs, 3 photos, 2 files</div></div>
+<button class="btn" style="margin-left:auto">Review</button>
+</div>
+</section>
+
+<section class="card" style="left:924px;top:282px;width:376px;height:174px;border-radius:24px;padding:20px 24px 0 24px">
+<div class="kind"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" style="flex:none"><circle cx="10" cy="10" r="6.750" stroke="currentColor" stroke-opacity=".28" stroke-width="2.500"></circle><path d="M10 3.250a6.750 6.750 0 1 1-5.850 10.120" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"></path></svg><span>Doing for you</span><span style="font-weight:500">3</span></div>
+<div class="trow" style="margin-top:9px"><span class="tdone"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m3.5 8.3 3 3 6-6.6"/></svg></span><div><div class="ttl sm">Flights, Boston to Beijing</div><div class="sub">4 found for Oct 9 to 18</div></div><button class="btn" style="margin-left:auto">See 4 flights</button></div>
+<div class="trow"><svg role="img" aria-label="Two of three done" width="22" height="22" viewBox="0 0 30 30" style="flex:none"><circle cx="15" cy="15" r="11.5" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="4"></circle><path d="M15 3.5a11.5 11.5 0 1 1-9.96 17.25" fill="none" stroke="#EEEFF1" stroke-width="4" stroke-linecap="round"></path></svg><div><div class="ttl sm">Compare the three reflectors</div><div class="sub">2 of 3 read</div></div></div>
+</section>
+
+<section class="cover" style="left:140px;top:480px;width:272px;height:236px"><img src="img/temple.jpg" alt="Tower above a lake in Beijing"><div class="cover-scrim"></div><div class="cover-txt"><div><div class="cover-name">Beijing in October</div><div class="cover-meta">23 things, 5 new</div></div></div></section>
+<section class="cover" style="left:436px;top:480px;width:272px;height:236px"><img src="img/coffee.jpg" alt="Espresso in a red cup"><div class="cover-scrim"></div><div class="cover-txt"><div><div class="cover-name">Coffee corner</div><div class="cover-meta">New, 3 things</div></div></div></section>
+<section class="cover" style="left:732px;top:480px;width:272px;height:236px"><img src="img/cat.jpg" alt="Tabby cat looking at the camera" style="object-position:50% 25%"><div class="cover-scrim"></div><div class="cover-txt"><div><div class="cover-name">Miso</div><div class="cover-meta">31 things</div></div></div></section>
+<section class="cover" style="left:1028px;top:480px;width:272px;height:236px"><img src="img/flower.jpg" alt="Orange dahlia"><div class="cover-scrim"></div><div class="cover-txt"><div><div class="cover-name">Balcony garden</div><div class="cover-meta">14 things</div></div></div></section>
+
+<div class="fade"></div><nav class="dock glass"><button class="dock-b on"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 7.2 8 3l5 4.2V13H3z"/><path d="M6.5 13V9.5h3V13"/></svg><span>Home</span></button><button class="dock-b"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M2.5 9.5 4 3.5h8l1.5 6v3h-11z"/><path d="M2.5 9.5h3.2l.8 1.5h3l.8-1.5h3.2"/></svg><span>Just in</span><span class="badge">14</span></button><button class="dock-b dock-voice" aria-label="Hold to talk"><svg aria-hidden="true" width="62" height="42" viewBox="0 0 64 44" fill="none" stroke="#EEEFF1" stroke-linecap="round"><circle cx="32" cy="22" r="9" stroke-width="5.500"></circle><path d="M17.300 13.500a17 17 0 0 0 0 17M46.700 13.500a17 17 0 0 1 0 17" stroke-width="2.600" stroke-opacity=".55"></path><path d="M10.700 9.700a24.600 24.600 0 0 0 0 24.600M53.300 9.700a24.600 24.600 0 0 1 0 24.600" stroke-width="2.600" stroke-opacity=".22"></path></svg><span>Hold to talk</span></button><button class="dock-b"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" style="flex:none"><circle cx="10" cy="10" r="6.750" stroke="currentColor" stroke-opacity=".28" stroke-width="2.500"></circle><path d="M10 3.250a6.750 6.750 0 1 1-5.850 10.120" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"></path></svg><span>Doing for you</span><span class="badge quiet">3</span></button><button class="dock-b"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="7" cy="7" r="4.2"/><path d="m13 13-2.9-2.9"/></svg><span>Find</span></button></nav>
+</div>
+
+</body></html>
