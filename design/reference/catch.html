@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Seoul Catch</title>
+<style>
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:block;src:url(fonts/SchibstedGrotesk.woff2) format('woff2')}
+html,body{margin:0;background:#F3F4F5}
+
+.app{position:relative;width:1440px;height:900px;box-sizing:border-box;background:#F3F4F5;color:#16181B;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:13px;line-height:18px;overflow:hidden;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer;margin:0;border:none;background:transparent;padding:0}
+img{display:block}
+h1,h2,p{margin:0}
+
+
+.glass{background:rgba(255,255,255,0.66);-webkit-backdrop-filter:blur(30px) saturate(1.7);backdrop-filter:blur(30px) saturate(1.7);box-shadow:0 0 0 1px rgba(22,24,27,0.07),0 1px 2px rgba(22,24,27,0.06),0 12px 30px -8px rgba(22,24,27,0.20)}
+.bar{position:absolute;top:16px;display:flex;align-items:center;gap:8px;z-index:6}
+.bar.l{left:20px}
+.bar.r{right:20px}
+.bar.c{left:50%;transform:translateX(-50%)}
+.caps{display:flex;align-items:center;height:40px;border-radius:20px;padding:0 4px;gap:2px}
+.cap-b{height:32px;padding:0 13px;border-radius:16px;color:#3A3F46;font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.cap-b.on{background:rgba(22,24,27,0.09);color:#16181B;font-weight:700}
+.cap-b.ink{color:#16181B}
+.cap-div{width:1px;height:16px;background:rgba(22,24,27,0.14);flex:none}
+.cap-round{width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.caps.title{padding:0 14px 0 6px;gap:9px;color:#5C6169}
+.title-th{width:28px;height:28px;border-radius:14px;object-fit:cover;flex:none}
+.title-n{font-size:16px;line-height:20px;font-weight:800;letter-spacing:-.02em;color:#16181B;white-space:nowrap}
+.title-sub{font-size:14px;font-weight:600;color:#5C6169;white-space:nowrap}
+.btn{height:36px;padding:0 16px;border-radius:18px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.btn{background:rgba(22,24,27,0.055);color:#16181B}
+.btn.dark{background:#16181B;color:#F3F4F5}
+.btn.lg{height:44px;padding:0 22px;border-radius:22px;font-size:15px}
+.btn.on-photo{background:#FFFFFF;color:#16181B}
+.btn.on-glass{background:rgba(255,255,255,.22);color:#FFFFFF}
+
+
+.dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);height:74px;border-radius:28px;padding:0 9px;display:flex;align-items:center;gap:2px;z-index:6}
+.dock-b{position:relative;width:84px;height:58px;border-radius:19px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;line-height:13px;font-weight:600;white-space:nowrap}
+.dock-b{color:#3A3F46}
+.dock-b.on{background:rgba(22,24,27,0.09);color:#16181B}
+.dock-voice{width:100px;gap:0;color:#16181B}
+.dock-voice svg{margin-top:-5px;margin-bottom:-1px}
+.fade{position:absolute;left:0;right:0;bottom:0;height:128px;background:linear-gradient(to bottom,rgba(243,244,245,0),#F3F4F5 82%);z-index:5;pointer-events:none}
+.badge{position:absolute;top:3px;left:47px;min-width:16px;height:16px;border-radius:8px;background:#16181B;color:#F3F4F5;font-size:10px;line-height:16px;font-weight:700;text-align:center;padding:0 4px;box-shadow:0 0 0 2px #FFFFFF}
+.badge.quiet{background:#5C6169}
+
+
+.card{position:absolute;background:#FFFFFF;border-radius:16px;box-shadow:0 1px 1px rgba(22,24,27,0.04),0 2px 5px rgba(22,24,27,0.05),0 12px 26px -12px rgba(22,24,27,0.16);overflow:hidden;display:flex;flex-direction:column}
+.shot{position:absolute;display:flex;flex-direction:column}
+.ph{border-radius:16px;box-shadow:0 1px 2px rgba(22,24,27,0.10),0 14px 30px -12px rgba(22,24,27,0.30);width:100%;object-fit:cover;flex:none}
+.shot-cap{padding:10px 2px 0 2px;display:flex;flex-direction:column;gap:1px}
+.pad{padding:18px 20px 20px 20px;display:flex;flex-direction:column;gap:9px}
+.ttl{font-size:16px;line-height:20px;font-weight:700;letter-spacing:-.015em;color:#16181B}
+.ttl.sm{font-size:14px;line-height:18px}
+.sub{font-size:12.5px;line-height:16px;color:#5C6169;font-weight:500;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.txt{font-size:14px;line-height:21px;color:#3A3F46}
+.kind{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#5C6169}
+.fav{width:18px;height:18px;border-radius:5px;flex:none;background:rgba(22,24,27,0.09);color:#3A3F46;font-size:11px;line-height:18px;font-weight:700;text-align:center}
+.check{display:flex;align-items:center;gap:10px;font-size:14px;line-height:20px;color:#16181B}
+.check.done{color:#5C6169;text-decoration:line-through}
+.box{width:18px;height:18px;border-radius:9px;border:1.5px solid rgba(22,24,27,0.30);flex:none;display:flex;align-items:center;justify-content:center}
+.box.on{background:#16181B;border-color:#16181B;color:#FFFFFF}
+.row{display:flex;align-items:center;gap:10px}
+.thumb{border-radius:10px;object-fit:cover;flex:none}
+.tabrow{display:flex;align-items:center;gap:10px;height:28px;font-size:14px;font-weight:500;color:#16181B;white-space:nowrap;overflow:hidden}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;background:rgba(22,24,27,0.055);font-size:12.5px;font-weight:600;color:#3A3F46;white-space:nowrap}
+.sky-t{position:absolute;left:10px;bottom:8px;font-size:11px;line-height:14px;font-weight:700;color:#16181B}
+
+
+.cover{position:absolute;border-radius:24px;overflow:hidden;box-shadow:0 1px 2px rgba(22,24,27,0.10),0 14px 30px -12px rgba(22,24,27,0.30);background:#0B0D10}
+.cover>img{width:100%;height:100%;object-fit:cover}
+.cover-scrim{position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(to bottom,rgba(8,10,12,0),rgba(8,10,12,0.62))}
+.cover-txt{position:absolute;left:22px;right:22px;bottom:18px;color:#FFFFFF;display:flex;align-items:flex-end;gap:12px}
+.cover-name{font-size:23px;line-height:27px;font-weight:800;letter-spacing:-.03em;word-spacing:.06em;white-space:nowrap}
+.cover-meta{font-size:13px;line-height:18px;font-weight:500;color:rgba(255,255,255,.82);white-space:nowrap}
+
+.desk{position:absolute;left:0;top:0;width:1440px;height:900px;overflow:hidden;background:#D9DDE2}
+.desk>img{position:absolute;left:0;top:0;width:1440px;height:900px;object-fit:cover}
+.menubar{position:absolute;left:0;top:0;right:0;height:32px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:flex;align-items:center;gap:22px;padding:0 20px;font-size:13px;font-weight:500;color:#16181B}
+.win{position:absolute;left:300px;top:184px;width:840px;height:640px;border-radius:14px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(22,24,27,.10),0 30px 70px -20px rgba(22,24,27,.45);overflow:hidden}
+.win-bar{height:44px;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid rgba(22,24,27,.08);font-size:13px;font-weight:600;color:#16181B}
+.win-dot{width:12px;height:12px;border-radius:6px;background:#D4D7DB}
+.sheet{position:absolute;left:150px;top:76px;width:540px;height:620px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(22,24,27,.08),0 8px 24px -8px rgba(22,24,27,.2);padding:44px 48px;color:#16181B}
+.win-body{position:absolute;left:0;right:0;top:45px;bottom:0;background:#ECEEF0}
+.island{position:absolute;left:50%;top:0;transform:translateX(-50%);width:640px;height:112px;background:#000000;border-radius:0 0 36px 36px;display:flex;align-items:center;gap:14px;padding:32px 20px 0 20px;color:#FFFFFF;white-space:nowrap;box-shadow:0 18px 40px -12px rgba(0,0,0,.5)}
+.isl-heard{font-size:12.5px;line-height:16px;font-weight:500;color:rgba(255,255,255,.6)}
+.isl-did{font-size:16px;line-height:21px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;margin-top:3px}
+.isl-th{width:26px;height:26px;border-radius:13px;object-fit:cover}
+.isl-btn{margin-left:auto;height:36px;padding:0 16px;border-radius:18px;background:rgba(255,255,255,.16);color:#FFFFFF;font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px}
+.keys{position:absolute;left:50%;top:128px;transform:translateX(-50%);height:40px;border-radius:20px;padding:0 16px 0 6px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(30px) saturate(1.7);backdrop-filter:blur(30px) saturate(1.7);box-shadow:0 0 0 1px rgba(22,24,27,.07),0 12px 30px -8px rgba(22,24,27,.20);display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#16181B;white-space:nowrap}
+.key{min-width:28px;height:28px;border-radius:14px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(22,24,27,.10),0 1px 0 rgba(22,24,27,.10);display:flex;align-items:center;justify-content:center;padding:0 8px;font-size:13px;font-weight:700}
+
+</style></head>
+<body>
+<!-- theme:light title:Catch -->
+<div class="app">
+<div class="desk">
+<img src="img/terrain.jpg" alt="">
+<div class="menubar"><span style="font-weight:800">Preview</span><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Tools</span><span>Window</span></div>
+
+<div class="win">
+<div class="win-bar"><span class="win-dot"></span><span class="win-dot"></span><span class="win-dot"></span><span style="margin-left:14px">Reflector manual.pdf</span><span style="color:#6B7078;font-weight:500">Page 1 of 12</span></div>
+<div class="win-body">
+<div class="sheet">
+<div style="font-size:30px;line-height:34px;font-weight:800;letter-spacing:-.03em">130 mm tabletop reflector</div>
+<div style="font-size:14px;line-height:20px;color:#6B7078;font-weight:500;margin-top:6px">Setup and first light</div>
+<svg aria-hidden="true" width="444" height="210" viewBox="0 0 444 210" fill="none" style="margin-top:26px"><rect width="444" height="210" rx="12" fill="#F3F4F5"></rect><g stroke="#16181B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M118 132 300 62l14 36-182 70z" fill="#FFFFFF"></path><path d="M300 62l22-8 14 36-22 8"></path><path d="M150 152l-30 34M186 140l18 46M120 186h84"></path><circle cx="132" cy="150" r="6" fill="#16181B"></circle><path d="M252 70l-8-22 20-8 8 22"></path></g></svg>
+<p style="font-size:14px;line-height:22px;color:#3A3F46;margin-top:24px">Set the base on a steady table and let the tube cool outside for twenty minutes before you look. Start with the 25 mm eyepiece. It gives the widest view and makes the first target easy to find.</p>
+<p style="font-size:14px;line-height:22px;color:#3A3F46;margin-top:12px">Point at the moon first. Turn the focus knob slowly until the edge is sharp, then swap to the 10 mm for a closer look.</p>
+</div>
+</div>
+</div>
+
+<div class="island">
+<svg aria-hidden="true" width="60" height="41" viewBox="0 0 64 44" fill="none" stroke="#FFFFFF" stroke-linecap="round"><circle cx="32" cy="22" r="9" stroke-width="5.500"></circle><path d="M17.300 13.500a17 17 0 0 0 0 17M46.700 13.500a17 17 0 0 1 0 17" stroke-width="2.600" stroke-opacity=".55"></path><path d="M10.700 9.700a24.600 24.600 0 0 0 0 24.600M53.300 9.700a24.600 24.600 0 0 1 0 24.600" stroke-width="2.600" stroke-opacity=".22"></path></svg>
+<div>
+<div class="isl-heard">You said: Add this to my Gear section</div>
+<div class="isl-did"><span style="display:flex;width:18px;height:18px;border-radius:9px;background:#FFFFFF;color:#000000;align-items:center;justify-content:center"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m3.5 8.3 3 3 6-6.6"/></svg></span><span>Added Reflector manual.pdf to</span><img class="isl-th" src="img/startrails.jpg" alt=""><span>Night sky, Gear</span></div>
+</div>
+<button class="isl-btn"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5.5 3 2.5 6l3 3"/><path d="M2.5 6h6.7a4 4 0 0 1 0 8H7"/></svg><span>Undo</span></button>
+</div>
+<div class="keys"><span class="key">Option</span><span class="key">Space</span><span style="margin-left:6px">in any app, then say where it goes</span></div>
+</div>
+</div>
+
+</body></html>

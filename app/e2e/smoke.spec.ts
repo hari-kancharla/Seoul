@@ -9,5 +9,5 @@ test('app loads with the shipped font and the ground token', async ({ page }) =>
   })
   expect(fontLoaded).toBe(true)
   const ground = await page.locator('main').evaluate((el) => getComputedStyle(el).backgroundColor)
-  expect(ground).toBe('rgb(244, 243, 239)')
+  expect(ground).toBe('rgb(243, 244, 245)')
 })

@@ -1,76 +1,98 @@
-/* Seoul tokens. The only source of color and shadow. Light is the default. */
+/* Seoul tokens. The only source of color and shadow. Light is the default.
+   The look is "Open desk". See docs/DESIGN.md. */
 :root {
-  --ground: #F4F3EF;
-  --rail: #EEEDE8;
+  --ground: #F3F4F5;
+  --ground-0: rgba(243,244,245,0);
+  --tray: rgba(22,24,27,0.04);
   --surface: #FFFFFF;
-  --field: #FAF9F6;
-  --frame: rgba(21,23,26,0.035);
-  --ink: #15171A;
-  --ink-2: #474C54;
-  --ink-3: #5E636B;
-  --hair: rgba(21,23,26,0.09);
-  --hair-2: rgba(21,23,26,0.16);
-  --hair-3: rgba(21,23,26,0.34);
-  --pick: rgba(21,23,26,0.07);
-  --seg: rgba(21,23,26,0.06);
-  --grid: rgba(21,23,26,0.13);
-  --shadow: 0 0 0 1px rgba(21,23,26,0.08),0 1px 2px rgba(21,23,26,0.06),0 6px 16px -4px rgba(21,23,26,0.10);
-  --blue: #1F5FD1;
-  --green: #0E9A4F;
-  --orange: #E06A12;
-  --pink: #D23F6B;
-  --violet: #7B55CC;
-  --teal: #0B8FA0;
-  --map-land: #E7ECE4;
-  --map-park: #D5E0D2;
-  --map-water: #CFE0EA;
-  --map-road: #FFFFFF;
-  --ring-bg: #15171A;
-  --ring-fg: #F4F3EF;
+  --ink: #16181B;
+  --ink-2: #3A3F46;
+  --ink-3: #5C6169;
+  --hair: rgba(22,24,27,0.08);
+  --hair-2: rgba(22,24,27,0.14);
+  --hair-3: rgba(22,24,27,0.30);
+  --fill: rgba(22,24,27,0.055);
+  --fill-2: rgba(22,24,27,0.09);
+  --glass: rgba(255,255,255,0.66);
+  --glass-edge: 0 0 0 1px rgba(22,24,27,0.07),0 1px 2px rgba(22,24,27,0.06),0 12px 30px -8px rgba(22,24,27,0.20);
+  --shadow: 0 1px 1px rgba(22,24,27,0.04),0 2px 5px rgba(22,24,27,0.05),0 12px 26px -12px rgba(22,24,27,0.16);
+  --shadow-photo: 0 1px 2px rgba(22,24,27,0.10),0 14px 30px -12px rgba(22,24,27,0.30);
+  --shadow-lift: 0 4px 8px rgba(22,24,27,0.08),0 28px 56px -14px rgba(22,24,27,0.34);
+  --wire: rgba(22,24,27,0.34);
+  --scrim: rgba(8,10,12,0.62);
+  --scrim-0: rgba(8,10,12,0);
+  --badge-edge: #FFFFFF;
+  --doc: #E9EBEE;
+  --doc-ink: #5C6169;
+  --doc-fold: #C3C7CD;
+  --sky-1: #C9D4E0;
+  --sky-2: #F0B98A;
+  --sky-3: #16233F;
+  --sky-ink: #16181B;
+  --lens: #14181D;
+  --lens-2: #2A3038;
+  --lens-3: #5B6470;
+  --lens-dot: #7FB6C4;
 }
 
 [data-theme="dark"] {
-  --ground: #0F1113;
-  --rail: #131518;
-  --surface: #23272E;
-  --field: #16191C;
-  --frame: rgba(255,255,255,0.05);
-  --ink: #ECEDEE;
-  --ink-2: #B4B9C0;
-  --ink-3: #A3A9B2;
-  --hair: rgba(255,255,255,0.09);
-  --hair-2: rgba(255,255,255,0.16);
-  --hair-3: rgba(255,255,255,0.36);
-  --pick: rgba(255,255,255,0.08);
-  --seg: rgba(255,255,255,0.07);
-  --grid: rgba(255,255,255,0.10);
-  --shadow: 0 0 0 1px rgba(255,255,255,0.07),0 1px 2px rgba(0,0,0,0.4),0 10px 24px -6px rgba(0,0,0,0.55);
-  --blue: #5B8DEF;
-  --green: #34C27A;
-  --orange: #F08A3C;
-  --pink: #EC6A91;
-  --violet: #A183E8;
-  --teal: #3DB8C8;
-  --map-land: #2A3036;
-  --map-park: #263630;
-  --map-water: #213444;
-  --map-road: #4A525B;
-  --ring-bg: #2E343C;
-  --ring-fg: #ECEDEE;
+  --ground: #0B0C0E;
+  --ground-0: rgba(11,12,14,0);
+  --tray: rgba(255,255,255,0.06);
+  --surface: #26282D;
+  --ink: #EEEFF1;
+  --ink-2: #BBBFC6;
+  --ink-3: #9499A2;
+  --hair: rgba(255,255,255,0.08);
+  --hair-2: rgba(255,255,255,0.14);
+  --hair-3: rgba(255,255,255,0.32);
+  --fill: rgba(255,255,255,0.07);
+  --fill-2: rgba(255,255,255,0.12);
+  --glass: rgba(44,46,52,0.74);
+  --glass-edge: inset 0 1px 0 rgba(255,255,255,0.09),0 0 0 1px rgba(255,255,255,0.08),0 14px 34px -8px rgba(0,0,0,0.75);
+  --shadow: inset 0 1px 0 rgba(255,255,255,0.06),0 0 0 1px rgba(255,255,255,0.05),0 12px 26px -12px rgba(0,0,0,0.6);
+  --shadow-photo: 0 0 0 1px rgba(255,255,255,0.12),0 16px 34px -14px rgba(0,0,0,0.85);
+  --shadow-lift: 0 0 0 1px rgba(255,255,255,0.10),0 30px 60px -14px rgba(0,0,0,0.9);
+  --wire: rgba(255,255,255,0.36);
+  --scrim: rgba(8,10,12,0.62);
+  --scrim-0: rgba(8,10,12,0);
+  --badge-edge: #2C2E34;
+  --doc: #34373D;
+  --doc-ink: #9499A2;
+  --doc-fold: #4A4E56;
+  --sky-1: #3A4656;
+  --sky-2: #8A5A3A;
+  --sky-3: #0A1226;
+  --sky-ink: #FFFFFF;
+  --lens: #08090B;
+  --lens-2: #1F242B;
+  --lens-3: #4A525C;
+  --lens-dot: #7FB6C4;
+}
+
+/* Cover colors. Used only when a space has no picture yet, and never as a category color. */
+:root {
+  --cover-1: #1F5FD1;
+  --cover-2: #0E9A4F;
+  --cover-3: #E06A12;
+  --cover-4: #D23F6B;
+  --cover-5: #7B55CC;
+  --cover-6: #0B8FA0;
 }
 
 :root {
   --font: 'Schibsted Grotesk', system-ui, sans-serif;
-  --radius-card: 12px;
-  --radius-home-card: 14px;
-  --radius-section: 18px;
-  --radius-thumb: 8px;
-  --radius-button: 9px;
-  --line-width: 3px;
-  --line-corner: 12px;
-  --station-radius: 5px;
-  --grid-step: 24px;
-  --move: 220ms cubic-bezier(.32,.72,0,1);
-  --feedback: 140ms ease-out;
-  --line-draw: 420ms ease-out;
+  --radius-tray: 28px;
+  --radius-cover: 24px;
+  --radius-card: 16px;
+  --radius-item: 14px;
+  --radius-thumb: 12px;
+  --radius-pill: 999px;
+  --glass-blur: 30px;
+  --ease-out: cubic-bezier(.2,0,0,1);
+  --ease-glide: cubic-bezier(.32,.72,0,1);
+  --ease-exit: cubic-bezier(.4,0,1,1);
+  --t-down: 90ms;
+  --t-fast: 140ms;
+  --t-base: 220ms;
 }
