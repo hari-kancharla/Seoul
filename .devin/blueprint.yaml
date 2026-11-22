@@ -14,15 +14,16 @@ maintenance:
 knowledge:
   - name: check
     contents: |
-      cd app && npm run check
-      Format, lint, types, unit tests and the three rule scripts (tokens only, banned words, file length).
+      # Format, lint, types, unit tests and the three rule scripts
+      (cd app && npm run check)
   - name: test
     contents: |
-      cd app && npm run test
-      cd app && npm run test:e2e   (Playwright, Chromium and WebKit)
+      # Vitest, then Playwright on Chromium and WebKit
+      (cd app && npm run test && npm run test:e2e)
   - name: build
     contents: |
-      cd app && npm run build
+      (cd app && npm run build)
   - name: dev
     contents: |
-      cd app && npm run dev   (demo platform on http://localhost:5173)
+      # Demo platform on http://localhost:5173
+      (cd app && npm run dev)
