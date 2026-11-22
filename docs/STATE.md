@@ -10,9 +10,13 @@ The repository holds the docs, the tokens and the reference screens.
 
 - S00: throwaway spike in `spike/`. Results in `docs/SPIKE.md`. All four choices pass. Speed baseline for the Linux build machine in `spike/results/speed-baseline.json`: 2,000 cards, median 16.7ms, worst 33.3ms.
 
+- S07: throwaway Mac spike in `spike-mac/`. Results and the steps for the owner in `docs/SPIKE_MAC.md`. Scheme handler, bridge reply and Safari and Chrome tabs by AppleScript all work on the cloud Mac (macOS 26.6.2).
+
 ## Next
 
-S00 and S01 are done. Next is S07, then round 2 in `docs/BUILD_PLAN.md`: S01A and S04.
+S00, S01 and S07 are done. Next is round 2 in `docs/BUILD_PLAN.md`: S01A and S04.
+
+Still open from S07: the owner runs the Mac spike on a real Mac and adds the result to `docs/SPIKE_MAC.md`.
 
 - Nov 22, 2026, from the owner: the look changed to "Open desk" (no sidebar, glass pills, a dock, no colored lines). `docs/DESIGN.md`, `design/tokens.css` and `design/reference/` are new. S01 was built against the earlier look, so S01A comes before S02. Catch was added as S27A. The third view is now called Notes. The interface name for handed off jobs is "Doing for you".
 
@@ -28,6 +32,9 @@ S00 and S01 are done. Next is S07, then round 2 in `docs/BUILD_PLAN.md`: S01A an
 - S00: Playwright's WebKit on Linux has OPFS only with a persistent profile (`launchPersistentContext`). Storage tests in WebKit use one.
 - S00: the owner approved @tiptap/extension-image and @tiptap/extension-table (official, MIT, public npm). Without them TipTap markdown loses images and tables. Paid or account-gated TipTap packages are not allowed.
 - S00: headless Chromium caps frames at 60 Hz, so 16.7ms is the floor of every median.
+- S07: tab reads check the browser is running first and never launch it, then ask `AEDeterminePermissionToAutomateTarget`, then run AppleScript. States: not installed, not open, not asked, refused, not right now, read.
+- S07: without the Apple Events entitlement a new bundle id is refused with no prompt, while an already allowed bundle id still works. Test the entitlement on a clean account.
+- S07: the spike page takes its font sizes from the `--text-*` lines of `app/src/styles/theme.css`, which `build.sh` writes to `type.css`, so the page has no literal font sizes.
 
 ## Numbers measured by the owner on a real Mac
 
