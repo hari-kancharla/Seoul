@@ -1,336 +1,127 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Seoul Home</title>
 <style>
-@font-face {
-  font-family: 'Schibsted Grotesk';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url(fonts/SchibstedGrotesk-0.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-html,body{margin:0;background:#F4F3EF}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:block;src:url(fonts/SchibstedGrotesk.woff2) format('woff2')}
+html,body{margin:0;background:#F3F4F5}
 
-.app{display:grid;grid-template-columns:236px minmax(0,1fr);width:100%;height:900px;box-sizing:border-box;background:#F4F3EF;color:#15171A;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:13px;line-height:18px;overflow:hidden;-webkit-font-smoothing:antialiased}
-.app *{box-sizing:border-box}
-.app button{font:inherit;color:inherit;cursor:pointer}
-.app img{display:block}
+.app{position:relative;width:1440px;height:900px;box-sizing:border-box;background:#F3F4F5;color:#16181B;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:13px;line-height:18px;overflow:hidden;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer;margin:0;border:none;background:transparent;padding:0}
+img{display:block}
+h1,h2,p{margin:0}
 
 
-.rail{background:#EEEDE8;border-right:1px solid rgba(21,23,26,0.09);display:flex;flex-direction:column;padding:18px 12px 14px 12px;gap:18px;min-width:0}
-.brand{display:flex;align-items:center;gap:9px;padding:0 8px;height:28px}
-.brand-name{font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:19px;font-weight:700;letter-spacing:-.02em}
-.find{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border-radius:10px;background:#FAF9F6;border:1px solid rgba(21,23,26,0.09);color:#5E636B;font-size:13px;width:100%;text-align:left}
-.find-key{margin-left:auto;font-size:11px;font-weight:500;color:#5E636B;border:1px solid rgba(21,23,26,0.16);border-radius:5px;padding:0 5px;line-height:16px}
-.nav{display:flex;flex-direction:column;gap:2px}
-.nav-item{display:flex;align-items:center;gap:10px;height:32px;padding:0 8px;border-radius:8px;border:none;background:transparent;color:#474C54;font-size:13px;font-weight:500;width:100%;text-align:left}
-.nav-item.on{background:rgba(21,23,26,0.07);color:#15171A}
-.nav-count{margin-left:auto;font-size:11px;font-weight:600;color:#5E636B}
-.nav-count.hot{color:#15171A;font-weight:700}
-.rail-label{font-size:12px;font-weight:600;color:#5E636B;padding:0 8px;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}
-.tree{display:flex;flex-direction:column;gap:2px}
-.tree-item{display:flex;align-items:center;gap:10px;height:30px;padding:0 8px;border-radius:8px;border:none;background:transparent;color:#474C54;font-size:13px;font-weight:500;width:100%;text-align:left}
-.tree-item.on{background:rgba(21,23,26,0.07);color:#15171A;font-weight:600}
-.tree-item.kid{padding-left:30px;font-weight:400;height:28px}
-.dot{width:11px;height:11px;border-radius:6px;border:3px solid #1F5FD1;background:#F4F3EF;flex:none}
-.rail-foot{margin-top:auto;display:flex;align-items:center;gap:8px;padding:8px;border-radius:10px;border:1px solid rgba(21,23,26,0.09);background:#FAF9F6;color:#474C54;font-size:12px;font-weight:500}
+.glass{background:rgba(255,255,255,0.66);-webkit-backdrop-filter:blur(30px) saturate(1.7);backdrop-filter:blur(30px) saturate(1.7);box-shadow:0 0 0 1px rgba(22,24,27,0.07),0 1px 2px rgba(22,24,27,0.06),0 12px 30px -8px rgba(22,24,27,0.20)}
+.bar{position:absolute;top:16px;display:flex;align-items:center;gap:8px;z-index:6}
+.bar.l{left:20px}
+.bar.r{right:20px}
+.bar.c{left:50%;transform:translateX(-50%)}
+.caps{display:flex;align-items:center;height:40px;border-radius:20px;padding:0 4px;gap:2px}
+.cap-b{height:32px;padding:0 13px;border-radius:16px;color:#3A3F46;font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.cap-b.on{background:rgba(22,24,27,0.09);color:#16181B;font-weight:700}
+.cap-b.ink{color:#16181B}
+.cap-div{width:1px;height:16px;background:rgba(22,24,27,0.14);flex:none}
+.cap-round{width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.caps.title{padding:0 14px 0 6px;gap:9px;color:#5C6169}
+.title-th{width:28px;height:28px;border-radius:14px;object-fit:cover;flex:none}
+.title-n{font-size:16px;line-height:20px;font-weight:800;letter-spacing:-.02em;color:#16181B;white-space:nowrap}
+.title-sub{font-size:14px;font-weight:600;color:#5C6169;white-space:nowrap}
+.btn{height:36px;padding:0 16px;border-radius:18px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.btn{background:rgba(22,24,27,0.055);color:#16181B}
+.btn.dark{background:#16181B;color:#F3F4F5}
+.btn.lg{height:44px;padding:0 22px;border-radius:22px;font-size:15px}
+.btn.on-photo{background:#FFFFFF;color:#16181B}
+.btn.on-glass{background:rgba(255,255,255,.22);color:#FFFFFF}
 
 
-.main{position:relative;display:flex;flex-direction:column;min-width:0;height:900px}
-.top{height:56px;flex:none;display:flex;align-items:center;gap:14px;padding:0 20px;border-bottom:1px solid rgba(21,23,26,0.09);background:#F4F3EF}
-.crumb{display:flex;align-items:center;gap:8px;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:17px;font-weight:600;letter-spacing:-.015em}
-.crumb-sub{color:#5E636B;font-weight:500}
-.seg{display:flex;padding:3px;border-radius:10px;background:rgba(21,23,26,0.06);gap:2px;margin-left:auto}
-.seg-b{height:28px;padding:0 13px;border-radius:7px;border:none;background:transparent;color:#474C54;font-size:13px;font-weight:500;display:flex;align-items:center;gap:7px}
-.seg-b.on{background:#FFFFFF;color:#15171A;font-weight:600;box-shadow:0 0 0 1px rgba(21,23,26,0.09),0 1px 2px rgba(17,19,21,.08)}
-.btn{height:32px;padding:0 13px;border-radius:9px;border:1px solid rgba(21,23,26,0.16);background:#FFFFFF;color:#15171A;font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px}
-.btn.dark{background:#15171A;border-color:#15171A;color:#F4F3EF}
-.btn.quiet{border-color:transparent;background:transparent;color:#474C54;font-weight:500}
-.pip{min-width:18px;height:18px;border-radius:9px;background:#15171A;color:#F4F3EF;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);height:74px;border-radius:28px;padding:0 9px;display:flex;align-items:center;gap:2px;z-index:6}
+.dock-b{position:relative;width:84px;height:58px;border-radius:19px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;line-height:13px;font-weight:600;white-space:nowrap}
+.dock-b{color:#3A3F46}
+.dock-b.on{background:rgba(22,24,27,0.09);color:#16181B}
+.dock-voice{width:100px;gap:0;color:#16181B}
+.dock-voice svg{margin-top:-5px;margin-bottom:-1px}
+.fade{position:absolute;left:0;right:0;bottom:0;height:128px;background:linear-gradient(to bottom,rgba(243,244,245,0),#F3F4F5 82%);z-index:5;pointer-events:none}
+.badge{position:absolute;top:3px;left:47px;min-width:16px;height:16px;border-radius:8px;background:#16181B;color:#F3F4F5;font-size:10px;line-height:16px;font-weight:700;text-align:center;padding:0 4px;box-shadow:0 0 0 2px #FFFFFF}
+.badge.quiet{background:#5C6169}
 
 
-.stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background-color:#F4F3EF;background-image:radial-gradient(rgba(21,23,26,0.13) 1px,transparent 1.2px);background-size:24px 24px}
-.scene{position:absolute;left:50%;top:0;width:1204px;height:844px;margin-left:-602px}
-.wires{position:absolute;left:0;top:0;width:1204px;height:844px;pointer-events:none}
-
-
-.card{position:absolute;background:#FFFFFF;border-radius:12px;box-shadow:0 0 0 1px rgba(21,23,26,0.08),0 1px 2px rgba(21,23,26,0.06),0 6px 16px -4px rgba(21,23,26,0.10);overflow:hidden;display:flex;flex-direction:column}
-.card.pick{box-shadow:0 0 0 2px #15171A,0 0 0 1px rgba(21,23,26,0.08),0 1px 2px rgba(21,23,26,0.06),0 6px 16px -4px rgba(21,23,26,0.10)}
-.ph{width:100%;object-fit:cover;flex:none}
-.cap{padding:11px 14px 13px 14px;display:flex;flex-direction:column;gap:3px}
-.pad{padding:14px 16px 16px 16px;display:flex;flex-direction:column;gap:8px}
-.ttl{font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.01em;color:#15171A}
-.ttl.big{font-size:19px;line-height:24px;letter-spacing:-.015em}
-.sub{font-size:12px;line-height:16px;color:#5E636B;font-weight:500;display:flex;align-items:center;gap:6px}
-.txt{font-size:13px;line-height:19px;color:#474C54}
-.kind{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#5E636B}
-.fav{width:16px;height:16px;border-radius:4px;flex:none;background:#5E636B;color:#FFFFFF;font-size:10px;line-height:16px;font-weight:700;text-align:center}
-.check{display:flex;align-items:center;gap:9px;font-size:13px;line-height:18px;color:#15171A}
-.check.done{color:#5E636B;text-decoration:line-through}
-.box{width:16px;height:16px;border-radius:5px;border:1.5px solid rgba(21,23,26,0.34);flex:none;display:flex;align-items:center;justify-content:center}
-.box.on{background:#15171A;border-color:#15171A;color:#FFFFFF}
+.card{position:absolute;background:#FFFFFF;border-radius:16px;box-shadow:0 1px 1px rgba(22,24,27,0.04),0 2px 5px rgba(22,24,27,0.05),0 12px 26px -12px rgba(22,24,27,0.16);overflow:hidden;display:flex;flex-direction:column}
+.shot{position:absolute;display:flex;flex-direction:column}
+.ph{border-radius:16px;box-shadow:0 1px 2px rgba(22,24,27,0.10),0 14px 30px -12px rgba(22,24,27,0.30);width:100%;object-fit:cover;flex:none}
+.shot-cap{padding:10px 2px 0 2px;display:flex;flex-direction:column;gap:1px}
+.pad{padding:18px 20px 20px 20px;display:flex;flex-direction:column;gap:9px}
+.ttl{font-size:16px;line-height:20px;font-weight:700;letter-spacing:-.015em;color:#16181B}
+.ttl.sm{font-size:14px;line-height:18px}
+.sub{font-size:12.5px;line-height:16px;color:#5C6169;font-weight:500;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.txt{font-size:14px;line-height:21px;color:#3A3F46}
+.kind{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#5C6169}
+.fav{width:18px;height:18px;border-radius:5px;flex:none;background:rgba(22,24,27,0.09);color:#3A3F46;font-size:11px;line-height:18px;font-weight:700;text-align:center}
+.check{display:flex;align-items:center;gap:10px;font-size:14px;line-height:20px;color:#16181B}
+.check.done{color:#5C6169;text-decoration:line-through}
+.box{width:18px;height:18px;border-radius:9px;border:1.5px solid rgba(22,24,27,0.30);flex:none;display:flex;align-items:center;justify-content:center}
+.box.on{background:#16181B;border-color:#16181B;color:#FFFFFF}
 .row{display:flex;align-items:center;gap:10px}
-.rule{height:1px;background:rgba(21,23,26,0.09);width:100%}
-.frame{position:absolute;border-radius:18px;background:rgba(21,23,26,0.035);border:1px solid rgba(21,23,26,0.09)}
-.frame-name{position:absolute;left:18px;top:14px;display:flex;align-items:center;gap:8px;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:14px;font-weight:600;letter-spacing:-.005em;color:#15171A}
-.frame-n{font-size:12px;font-weight:500;color:#5E636B}
-.thumb{border-radius:8px;object-fit:cover;flex:none}
-.tabrow{display:flex;align-items:center;gap:9px;height:26px;font-size:13px;color:#15171A;white-space:nowrap;overflow:hidden}
-.tabrow-d{margin-left:auto;font-size:12px;color:#5E636B}
-.file{width:40px;height:50px;border-radius:7px;background:#FAF9F6;border:1px solid rgba(21,23,26,0.16);flex:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;font-size:11px;font-weight:700;color:#474C54}
+.thumb{border-radius:10px;object-fit:cover;flex:none}
+.tabrow{display:flex;align-items:center;gap:10px;height:28px;font-size:14px;font-weight:500;color:#16181B;white-space:nowrap;overflow:hidden}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;background:rgba(22,24,27,0.055);font-size:12.5px;font-weight:600;color:#3A3F46;white-space:nowrap}
+.sky-t{position:absolute;left:10px;bottom:8px;font-size:11px;line-height:14px;font-weight:700;color:#16181B}
 
 
-.voice{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);height:52px;padding:0 8px 0 8px;border-radius:26px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(21,23,26,0.09),0 2px 6px rgba(17,19,21,.08),0 16px 40px -8px rgba(17,19,21,.22);display:flex;align-items:center;gap:12px}
-.voice-ring{width:36px;height:36px;border-radius:18px;border:none;background:#15171A;display:flex;align-items:center;justify-content:center;flex:none;padding:0}
-.voice-hint{font-size:13px;color:#474C54;font-weight:500;padding-right:10px;display:flex;align-items:center;gap:8px}
-.keycap{font-size:11px;font-weight:600;color:#474C54;border:1px solid rgba(21,23,26,0.16);border-bottom-width:2px;border-radius:6px;padding:1px 6px;line-height:16px;background:#FAF9F6}
-.mini{position:absolute;right:20px;bottom:22px;width:168px;height:112px;border-radius:12px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(21,23,26,0.09),0 8px 24px -6px rgba(17,19,21,.16);overflow:hidden}
-.zoom{position:absolute;left:20px;bottom:22px;height:36px;border-radius:10px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(21,23,26,0.09),0 8px 24px -6px rgba(17,19,21,.16);display:flex;align-items:center;gap:2px;padding:0 4px;font-size:12px;font-weight:600;color:#474C54}
-.zoom-b{width:28px;height:28px;border-radius:7px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;color:#474C54;padding:0}
-.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:12px;background:#FAF9F6;border:1px solid rgba(21,23,26,0.09);font-size:12px;font-weight:500;color:#474C54;white-space:nowrap}
+.cover{position:absolute;border-radius:24px;overflow:hidden;box-shadow:0 1px 2px rgba(22,24,27,0.10),0 14px 30px -12px rgba(22,24,27,0.30);background:#0B0D10}
+.cover>img{width:100%;height:100%;object-fit:cover}
+.cover-scrim{position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(to bottom,rgba(8,10,12,0),rgba(8,10,12,0.62))}
+.cover-txt{position:absolute;left:22px;right:22px;bottom:18px;color:#FFFFFF;display:flex;align-items:flex-end;gap:12px}
+.cover-name{font-size:23px;line-height:27px;font-weight:800;letter-spacing:-.03em;word-spacing:.06em;white-space:nowrap}
+.cover-meta{font-size:13px;line-height:18px;font-weight:500;color:rgba(255,255,255,.82);white-space:nowrap}
 
-.vring{position:absolute;left:50%;bottom:22px;margin-left:-26px;width:52px;height:52px;border-radius:26px;border:none;background:#15171A;box-shadow:0 0 0 4px #F4F3EF,0 2px 6px rgba(17,19,21,.10),0 14px 34px -8px rgba(17,19,21,.30);display:flex;align-items:center;justify-content:center;padding:0}
-.kdot{width:6px;height:6px;border-radius:3px;background:rgba(21,23,26,0.34);flex:none;margin-left:2px;margin-right:2px}
-
-.home{flex:1 1 auto;min-height:0;overflow:hidden;padding:18px 28px 20px 28px;display:flex;flex-direction:column;gap:18px}
-.hrow{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}
-.hrow4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.hrow3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.hcard{background:#FFFFFF;border-radius:14px;box-shadow:0 0 0 1px rgba(21,23,26,0.08),0 1px 2px rgba(21,23,26,0.06),0 6px 16px -4px rgba(21,23,26,0.10);overflow:hidden;display:flex;flex-direction:column;min-width:0;position:relative}
-.hlabel{font-size:14px;line-height:18px;font-weight:600;color:#15171A;margin:0 0 10px 2px}
-.peek{position:relative;height:232px;overflow:hidden;background-color:#F4F3EF;background-image:radial-gradient(rgba(21,23,26,0.13) 1px,transparent 1.2px);background-size:12px 12px;border-bottom:1px solid rgba(21,23,26,0.09)}
-.peek-scene{position:absolute;left:50%;top:0;width:1204px;height:844px;margin-left:-301px;transform:scale(.5);transform-origin:0 0}
-.pc{position:absolute;border-radius:7px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(21,23,26,0.09),0 2px 5px -1px rgba(21,23,26,0.10);overflow:hidden;display:flex}
-.hbar{display:flex;align-items:center;gap:14px;padding:0 18px;height:84px;flex:none}
-.htitle{font-size:22px;line-height:26px;font-weight:700;letter-spacing:-.02em}
-.task{display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:76px}
+.hero .cover-txt{left:32px;right:28px;bottom:28px}
+.hero .cover-name{font-size:56px;line-height:58px;letter-spacing:-.045em;word-spacing:.08em}
+.hero .cover-meta{font-size:15px;line-height:22px;margin-top:6px}
+.big{font-size:64px;line-height:58px;font-weight:800;letter-spacing:-.055em}
+.jl{font-size:17px;line-height:22px;white-space:nowrap;font-weight:800;letter-spacing:-.02em}
+.sq{width:58px;height:58px;border-radius:16px;object-fit:cover;box-shadow:0 1px 2px rgba(22,24,27,0.10),0 14px 30px -12px rgba(22,24,27,0.30)}
+.trow{display:flex;align-items:center;gap:12px;height:54px;white-space:nowrap}
+.tdone{width:22px;height:22px;border-radius:11px;background:#16181B;color:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none}
 
 </style></head>
 <body>
-<!-- theme:light h:900 title:Home -->
+<!-- theme:light title:Home -->
 <div class="app">
-<aside class="rail"><div class="brand"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" style="flex:none"><circle cx="11" cy="11" r="11" fill="#15171A"></circle><circle cx="11" cy="11" r="4.6" stroke="#F4F3EF" stroke-width="2.6"></circle></svg><span class="brand-name">Seoul</span></div><button class="find"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="7" cy="7" r="4.2"/><path d="m13 13-2.9-2.9"/></svg><span>Find anything</span><span class="find-key">⌘K</span></button><nav class="nav"><button class="nav-item on"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 7.2 8 3l5 4.2V13H3z"/><path d="M6.5 13V9.5h3V13"/></svg><span>Home</span></button><button class="nav-item"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M2.5 9.5 4 3.5h8l1.5 6v3h-11z"/><path d="M2.5 9.5h3.2l.8 1.5h3l.8-1.5h3.2"/></svg><span>Just in</span><span class="nav-count hot">14</span></button><button class="nav-item"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M13.5 2.5 2.5 7l4.2 1.6L8.5 13z"/><path d="M13.5 2.5 6.7 8.6"/></svg><span>Handed off</span><span class="nav-count">3</span></button></nav><div><div class="rail-label"><span>Spaces</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M8 3v10M3 8h10"/></svg></div><div class="tree"><button class="tree-item"><span class="dot" style="border-color:#1F5FD1"></span><span>Night sky</span></button><button class="tree-item kid"><span class="kdot"></span><span>Gear</span></button><button class="tree-item kid" style="padding-left:46px"><span class="kdot"></span><span>Eyepieces</span></button><button class="tree-item"><span class="dot" style="border-color:#E06A12"></span><span>Beijing in October</span></button><button class="tree-item"><span class="dot" style="border-color:#7B55CC"></span><span>Coffee corner</span></button><button class="tree-item"><span class="dot" style="border-color:#D23F6B"></span><span>Miso</span></button><button class="tree-item"><span class="dot" style="border-color:#0E9A4F"></span><span>Balcony garden</span></button></div></div><div class="rail-foot"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="3.5" y="7" width="9" height="6.5" rx="1.6"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg><span>Kept on this Mac</span></div></aside>
-<div class="main">
-<header class="top">
-<div class="crumb"><span>Home</span></div>
-<div style="margin-left:auto;display:flex;gap:10px">
-<button class="btn"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M8 3v10M3 8h10"/></svg><span>Add</span></button>
-</div>
-</header>
+<div class="bar l"><div class="caps glass title" style="padding:0 16px 0 8px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="12" fill="#16181B"></circle><circle cx="12" cy="12" r="5" stroke="#F3F4F5" stroke-width="3"></circle></svg><span class="title-n">Seoul</span></div></div>
+<div class="bar r"><div class="caps glass"><button class="cap-b ink"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M8 3v10M3 8h10"/></svg><span>New space</span></button></div></div>
 
-<div class="home">
-
-<div class="hrow">
-<section class="hcard">
-<div class="peek" aria-hidden="true">
-<div class="peek-scene">
-
-<div class="frame" style="left:24px;top:20px;width:566px;height:434px"><div class="frame-name"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex:none"><circle cx="7.0" cy="7.0" r="5.25" stroke="#E06A12" stroke-width="3.5"></circle></svg><span>This weekend</span><span class="frame-n">4</span></div></div>
-<div class="frame" style="left:612px;top:20px;width:568px;height:434px"><div class="frame-name"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex:none"><circle cx="7.0" cy="7.0" r="5.25" stroke="#0B8FA0" stroke-width="3.5"></circle></svg><span>Learn</span><span class="frame-n">4</span></div></div>
-<div class="frame" style="left:24px;top:478px;width:750px;height:400px"><div class="frame-name"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex:none"><circle cx="7.0" cy="7.0" r="5.25" stroke="#0E9A4F" stroke-width="3.5"></circle></svg><span>Gear</span><span class="frame-n">4</span></div></div>
-<div class="frame" style="left:796px;top:478px;width:384px;height:400px"><div class="frame-name"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex:none"><circle cx="7.0" cy="7.0" r="5.25" stroke="#7B55CC" stroke-width="3.5"></circle></svg><span>Places</span><span class="frame-n">3</span></div></div>
-
-<article class="card" style="left:42px;top:62px;width:252px">
-<img class="ph" src="img/rocket.jpg" alt="Rocket on the launch pad at dusk" style="height:168px">
-<div class="cap"><div class="ttl">Saturday launch</div><div class="sub"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2 1.3"/></svg><span>Sat 8:14 pm, Pad 40</span></div></div>
-</article>
-
-<article class="card" style="left:42px;top:309px;width:252px">
-<div class="pad" style="padding:12px 14px 10px 14px;gap:6px">
-<div class="kind"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M2 6.2h12"/></svg><span>3 tabs</span></div>
-<div>
-<div class="tabrow"><span class="fav">L</span><span>Launch schedule</span></div>
-<div class="tabrow"><span class="fav">V</span><span>Viewing spots near the pad</span></div>
-<div class="tabrow"><span class="fav">P</span><span>Parking and gates</span></div>
-</div>
-</div>
-</article>
-
-<article class="card" style="left:310px;top:62px;width:262px">
-<div class="pad">
-<div class="ttl">Before Saturday</div>
-<div class="check done"><span class="box on"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m3.5 8.3 3 3 6-6.6"/></svg></span><span>Charge the tracker</span></div>
-<div class="check done"><span class="box on"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m3.5 8.3 3 3 6-6.6"/></svg></span><span>Red flashlight</span></div>
-<div class="check"><span class="box"></span><span>Pack the 130 mm</span></div>
-<div class="check"><span class="box"></span><span>Check the sky at 5 pm</span></div>
-</div>
-</article>
-
-<article class="card" style="left:310px;top:232px;width:262px">
-<div class="pad" style="gap:12px">
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
-<div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0;border-radius:8px;background:#FAF9F6"><svg aria-hidden="true" width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="#5E636B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 16h11a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 7.6 8.2 4 4 0 0 0 7.5 16z"/></svg><span class="sub">5 pm</span></div>
-<div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0;border-radius:8px;background:#FAF9F6"><svg aria-hidden="true" width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="#5E636B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="17.5" cy="6.5" r="3.2" stroke="#E06A12"/><path d="M5.5 17h8.5a3.5 3.5 0 0 0 .4-6.98A4.7 4.7 0 0 0 5.6 10.9 3.1 3.1 0 0 0 5.5 17z"/></svg><span class="sub">6 pm</span></div>
-<div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0;border-radius:8px;background:#FAF9F6"><svg aria-hidden="true" width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="#E06A12" stroke-width="1.8" stroke-linecap="round"><path d="M16.5 13.4A6.2 6.2 0 0 1 9.3 4.2a6.2 6.2 0 1 0 7.2 9.2z" stroke-linejoin="round"/><path d="M19 3.5v2.4M17.8 4.7h2.4"/></svg><span class="sub" style="color:#15171A;font-weight:600">8 pm</span></div>
-</div>
-<div><div class="ttl">Clear after 6 pm</div><div class="sub"><span class="fav">S</span><span>Saturday sky forecast</span></div></div>
-</div>
-</article>
-
-<article class="card" style="left:630px;top:62px;width:244px">
-<img class="ph" src="img/hubble.jpg" alt="Thousands of distant galaxies" style="height:190px">
-<div class="cap"><div class="ttl">Deep field</div><div class="sub"><span class="fav">N</span><span>nasa.gov</span></div></div>
-</article>
-
-<article class="card" style="left:630px;top:326px;width:244px">
-<div class="row" style="padding:12px;gap:12px">
-<img class="thumb" src="img/moon.jpg" alt="" style="width:60px;height:60px">
-<div><div class="ttl">Shooting the moon with a phone</div><div class="sub"><span>6 min read</span></div></div>
-</div>
-</article>
-
-<article class="card" style="left:890px;top:62px;width:272px">
-<div class="pad">
-<div class="ttl">Why the stars trail</div>
-<div class="txt">The sky turns once a day around the pole star. Leave the shutter open for twenty minutes and every star draws an arc. Longer lens, longer arc.</div>
-</div>
-</article>
-
-<article class="card" style="left:890px;top:212px;width:272px">
-<img class="ph" src="img/startrails.jpg" alt="Star trails circling the pole star over a tree line" style="height:164px">
-<div class="cap"><div class="ttl">First try, 22 minutes</div><div class="sub"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="2.5" y="3" width="11" height="10" rx="2"/><path d="m3 11 3-3 2.5 2.5 2-2L13 11"/><circle cx="10.2" cy="6.2" r=".9"/></svg><span>Photos, Oct 31</span></div></div>
-</article>
-
-<article class="card" style="left:42px;top:520px;width:274px">
-<div class="pad">
-<div class="ttl">Telescope shortlist</div>
-<div class="txt">The 130 mm reflector is the pick. Light enough for the balcony and $329. The 102 mm refractor costs more and shows less. The tabletop 114 is the fallback.</div>
-<div class="row" style="gap:6px"><span class="chip">Decide by Friday</span></div>
-</div>
-</article>
-
-<article class="card" style="left:346px;top:520px;width:208px">
-<div class="pad">
-<div class="kind" style="color:#0E9A4F"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M13.5 2.5 2.5 7l4.2 1.6L8.5 13z"/><path d="M13.5 2.5 6.7 8.6"/></svg><span>Handed off</span></div>
-<div class="ttl">Compare the three reflectors</div>
-<div class="row" style="gap:10px">
-<svg role="img" aria-label="Two of three done" width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="11.5" fill="none" stroke="rgba(21,23,26,0.16)" stroke-width="3.5"/><path d="M15 3.5a11.5 11.5 0 1 1-9.96 17.25" fill="none" stroke="#0E9A4F" stroke-width="3.5" stroke-linecap="round"/></svg>
-<div style="font-weight:600">2 of 3 read</div>
-</div>
-</div>
-</article>
-
-<article class="card" style="left:570px;top:520px;width:186px">
-<div style="height:96px;background:#FAF9F6;border-bottom:1px solid rgba(21,23,26,0.09);position:relative">
-<span style="position:absolute;left:14px;top:14px;width:46px;height:68px;border-radius:5px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(21,23,26,0.16);display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="10" stroke="#5E636B" stroke-width="2"/><circle cx="13" cy="13" r="4.5" fill="rgba(21,23,26,0.34)"/></svg></span>
-<span style="position:absolute;left:70px;top:14px;width:46px;height:68px;border-radius:5px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(21,23,26,0.16);display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8" stroke="#5E636B" stroke-width="2"/><circle cx="11" cy="11" r="3" fill="rgba(21,23,26,0.34)"/></svg></span>
-<span style="position:absolute;left:126px;top:14px;width:46px;height:68px;border-radius:5px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(21,23,26,0.16);display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="16" height="30" viewBox="0 0 16 30" fill="none"><rect x="3" y="2" width="10" height="26" rx="3" stroke="#5E636B" stroke-width="2"/><path d="M3 10h10" stroke="#5E636B" stroke-width="2"/></svg></span>
-</div>
-<div class="cap"><div class="ttl">Eyepieces</div><div class="sub"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="2.5" y="2.5" width="5" height="6" rx="1.2"/><rect x="9.5" y="2.5" width="4" height="4" rx="1.2"/><rect x="2.5" y="10.5" width="5" height="3" rx="1.2"/><rect x="9.5" y="8.5" width="4" height="5" rx="1.2"/></svg><span>Board, 3 inside</span></div></div>
-</article>
-
-<article class="card" style="left:42px;top:706px;width:274px">
-<div class="row" style="padding:10px 12px;gap:11px">
-<div class="file">PDF</div>
-<div style="min-width:0"><div class="ttl" style="font-size:14px">Reflector manual</div><div class="sub">Downloads</div></div>
-</div>
-</article>
-
-<article class="card" style="left:814px;top:520px;width:168px">
-<svg role="img" aria-label="Map with a route to a dark sky site" width="168" height="112" viewBox="0 0 184 112" preserveAspectRatio="xMidYMid slice" style="display:block">
-<rect width="184" height="112" fill="#E7ECE4"/>
-<path d="M-6 78c30-18 44 6 72-10s40-34 70-26 40-12 60-8v84H-6z" fill="#D5E0D2"/>
-<path d="M112 -4c-8 22 10 30 2 48s-26 20-22 44 18 20 14 30h82V-4z" fill="#CFE0EA"/>
-<path d="M18 96c18-10 22-30 44-34s30-22 52-26" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
-<path d="M18 96c18-10 22-30 44-34s30-22 52-26" fill="none" stroke="#7B55CC" stroke-width="2.5" stroke-linecap="round"/>
-<circle cx="18" cy="96" r="4.5" fill="#FFFFFF" stroke="#7B55CC" stroke-width="3"/>
-<circle cx="114" cy="36" r="6" fill="#7B55CC" stroke="#FFFFFF" stroke-width="2.5"/>
-</svg>
-<div class="cap"><div class="ttl">Dark sky lookout</div><div class="sub"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M8 14s4.2-3.9 4.2-7.3a4.2 4.2 0 0 0-8.4 0C3.8 10.1 8 14 8 14z"/><circle cx="8" cy="6.6" r="1.5"/></svg><span>1 h 20 min drive</span></div></div>
-</article>
-
-<article class="card" style="left:996px;top:520px;width:168px">
-<svg role="img" aria-label="Map of the block around home" width="168" height="66" viewBox="0 0 150 66" preserveAspectRatio="xMidYMid slice" style="display:block">
-<rect width="150" height="66" fill="#E7ECE4"/>
-<path d="M-4 20h158M-4 46h158M36 -4v74M92 -4v74" stroke="#FFFFFF" stroke-width="6"/>
-<rect x="44" y="26" width="40" height="14" rx="2" fill="#D5E0D2"/>
-<circle cx="110" cy="33" r="5.5" fill="#7B55CC" stroke="#FFFFFF" stroke-width="2.5"/>
-</svg>
-<div class="cap"><div class="ttl">Balcony</div><div class="sub"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M8 14s4.2-3.9 4.2-7.3a4.2 4.2 0 0 0-8.4 0C3.8 10.1 8 14 8 14z"/><circle cx="8" cy="6.6" r="1.5"/></svg><span>Home</span></div></div>
-</article>
-
-<article class="card" style="left:996px;top:662px;width:168px">
-<svg role="img" aria-label="Map of the coast near the launch pad" width="168" height="66" viewBox="0 0 150 66" preserveAspectRatio="xMidYMid slice" style="display:block">
-<rect width="150" height="66" fill="#CFE0EA"/>
-<path d="M-4 -4h86c10 14-6 24 4 38s-8 22 0 36H-4z" fill="#E7ECE4"/>
-<path d="M-4 50c24-4 40-18 62-22" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
-<circle cx="62" cy="27" r="5.5" fill="#7B55CC" stroke="#FFFFFF" stroke-width="2.5"/>
-</svg>
-<div class="cap"><div class="ttl">Launch viewing spot</div><div class="sub"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M8 14s4.2-3.9 4.2-7.3a4.2 4.2 0 0 0-8.4 0C3.8 10.1 8 14 8 14z"/><circle cx="8" cy="6.6" r="1.5"/></svg><span>3 h drive</span></div></div>
-</article>
-
-
-
-</div>
-</div>
-<div class="hbar">
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" style="flex:none"><circle cx="11.0" cy="11.0" r="8.5" stroke="#1F5FD1" stroke-width="5"></circle></svg>
-<div style="min-width:0"><div class="htitle">Night sky</div><div class="sub" style="white-space:nowrap">9 tabs, 4 files, 2 apps</div></div>
-<div style="margin-left:auto;display:flex;align-items:center;gap:8px;flex:none">
-<button class="btn">Open</button>
-<button class="btn dark">Pick up</button>
-</div>
+<section class="cover hero" style="left:140px;top:84px;width:760px;height:372px;border-radius:28px">
+<img src="img/startrails.jpg" alt="Star trails circling above a tree line">
+<div class="cover-scrim"></div>
+<div class="cover-txt">
+<div><div class="cover-name">Night sky</div><div class="cover-meta">Reopens 9 tabs, 4 files, 2 apps</div></div>
+<div style="margin-left:auto;display:flex;gap:10px"><button class="btn lg on-photo">Pick up where you left off</button></div>
 </div>
 </section>
 
-<section class="hcard">
-<div class="peek" style="background-image:none;background-color:#FAF9F6">
-<div class="pc" style="left:22px;top:52px"><img src="img/temple.jpg" alt="" style="width:72px;height:54px;object-fit:cover"></div>
-<div class="pc" style="left:100px;top:52px"><img src="img/coffee.jpg" alt="" style="width:72px;height:54px;object-fit:cover"></div>
-<div class="pc" style="left:22px;top:114px;width:150px;height:30px;padding:0 8px;align-items:center;gap:7px"><span class="fav">V</span><span style="font-size:12px;font-weight:500;white-space:nowrap">Visa checklist</span></div>
-<div class="pc" style="left:22px;top:152px;width:150px;height:30px;padding:0 8px;align-items:center;gap:7px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M4 2.5h5.5L12 5v8.5H4z"/><path d="M9.5 2.5V5H12"/></svg><span style="font-size:12px;font-weight:500;white-space:nowrap">Hotel confirmation</span></div>
-<svg aria-hidden="true" width="470" height="232" viewBox="0 0 470 232" fill="none" style="position:absolute;left:0;top:0">
-<path d="M186 110H214Q226 110 226 98V64Q226 52 238 52H262" stroke="#E06A12" stroke-width="3" stroke-linecap="round"/>
-<path d="M186 116H262" stroke="#1F5FD1" stroke-width="3" stroke-linecap="round"/>
-<path d="M186 122H214Q226 122 226 134V168Q226 180 238 180H262" stroke="#7B55CC" stroke-width="3" stroke-linecap="round"/>
-<g fill="#FAF9F6" stroke-width="3"><circle cx="262" cy="52" r="5" stroke="#E06A12"/><circle cx="262" cy="116" r="5" stroke="#1F5FD1"/><circle cx="262" cy="180" r="5" stroke="#7B55CC"/></g>
-</svg>
-<div style="position:absolute;left:276px;top:36px;height:32px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;white-space:nowrap"><span>Beijing in October</span><span style="color:#5E636B;font-weight:500">5</span></div>
-<div style="position:absolute;left:276px;top:100px;height:32px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;white-space:nowrap"><span>Night sky</span><span style="color:#5E636B;font-weight:500">3</span></div>
-<div style="position:absolute;left:276px;top:164px;height:32px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;white-space:nowrap"><span>Coffee corner</span><span style="color:#5E636B;font-weight:500">3</span></div>
+<section class="card" style="left:924px;top:84px;width:376px;height:174px;border-radius:24px;padding:22px 24px 22px 24px">
+<div style="display:flex;align-items:flex-start">
+<div class="big">14</div>
+<div style="margin-left:auto;display:flex;gap:8px"><img class="sq" src="img/temple.jpg" alt=""><img class="sq" src="img/moon.jpg" alt=""><img class="sq" src="img/coffee.jpg" alt=""></div>
 </div>
-<div class="hbar">
-<div style="min-width:0"><div class="htitle">14 things came in</div><div class="sub">11 sorted into 3 spaces, 2 duplicates, 1 not sure</div></div>
-<div style="margin-left:auto;display:flex;gap:8px"><button class="btn">Review</button></div>
+<div style="margin-top:auto;display:flex;align-items:flex-end">
+<div><div class="jl">new, sorted into 3 spaces</div><div class="sub" style="margin-top:2px">9 tabs, 3 photos, 2 files</div></div>
+<button class="btn" style="margin-left:auto">Review</button>
 </div>
 </section>
-</div>
 
-<div>
-<h2 class="hlabel">Spaces</h2>
-<div class="hrow4">
-<section class="hcard"><img src="img/temple.jpg" alt="Tower above a lake in Beijing" style="width:100%;height:126px;object-fit:cover"><div class="cap" style="padding:10px 14px 12px 14px"><div class="row" style="gap:8px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex:none"><circle cx="7.0" cy="7.0" r="5.25" stroke="#E06A12" stroke-width="3.5"></circle></svg><span class="ttl">Beijing in October</span></div><div class="sub">23 things, 5 new</div></div></section>
-<section class="hcard"><img src="img/coffee.jpg" alt="Espresso in a red cup" style="width:100%;height:126px;object-fit:cover"><div class="cap" style="padding:10px 14px 12px 14px"><div class="row" style="gap:8px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex:none"><circle cx="7.0" cy="7.0" r="5.25" stroke="#7B55CC" stroke-width="3.5"></circle></svg><span class="ttl">Coffee corner</span></div><div class="sub">9 things, 3 new</div></div></section>
-<section class="hcard"><img src="img/cat.jpg" alt="Tabby cat looking at the camera" style="width:100%;height:126px;object-fit:cover;object-position:50% 30%"><div class="cap" style="padding:10px 14px 12px 14px"><div class="row" style="gap:8px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex:none"><circle cx="7.0" cy="7.0" r="5.25" stroke="#D23F6B" stroke-width="3.5"></circle></svg><span class="ttl">Miso</span></div><div class="sub">31 things</div></div></section>
-<section class="hcard"><img src="img/flower.jpg" alt="Orange dahlia" style="width:100%;height:126px;object-fit:cover"><div class="cap" style="padding:10px 14px 12px 14px"><div class="row" style="gap:8px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex:none"><circle cx="7.0" cy="7.0" r="5.25" stroke="#0E9A4F" stroke-width="3.5"></circle></svg><span class="ttl">Balcony garden</span></div><div class="sub">14 things</div></div></section>
-</div>
-</div>
+<section class="card" style="left:924px;top:282px;width:376px;height:174px;border-radius:24px;padding:20px 24px 0 24px">
+<div class="kind"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" style="flex:none"><circle cx="10" cy="10" r="6.750" stroke="currentColor" stroke-opacity=".28" stroke-width="2.500"></circle><path d="M10 3.250a6.750 6.750 0 1 1-5.850 10.120" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"></path></svg><span>Doing for you</span><span style="font-weight:500">3</span></div>
+<div class="trow" style="margin-top:9px"><span class="tdone"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m3.5 8.3 3 3 6-6.6"/></svg></span><div><div class="ttl sm">Flights, Boston to Beijing</div><div class="sub">4 found for Oct 9 to 18</div></div><button class="btn" style="margin-left:auto">See 4 flights</button></div>
+<div class="trow"><svg role="img" aria-label="Two of three done" width="22" height="22" viewBox="0 0 30 30" style="flex:none"><circle cx="15" cy="15" r="11.5" fill="none" stroke="rgba(22,24,27,0.14)" stroke-width="4"></circle><path d="M15 3.5a11.5 11.5 0 1 1-9.96 17.25" fill="none" stroke="#16181B" stroke-width="4" stroke-linecap="round"></path></svg><div><div class="ttl sm">Compare the three reflectors</div><div class="sub">2 of 3 read</div></div></div>
+</section>
 
-<div>
-<h2 class="hlabel">Handed off</h2>
-<div class="hrow3">
-<section class="hcard"><div class="task">
-<svg role="img" aria-label="Working, two of three done" width="28" height="28" viewBox="0 0 30 30" style="flex:none"><circle cx="15" cy="15" r="11.5" fill="none" stroke="rgba(21,23,26,0.16)" stroke-width="3.5"/><path d="M15 3.5a11.5 11.5 0 1 1-9.96 17.25" fill="none" stroke="#0E9A4F" stroke-width="3.5" stroke-linecap="round"/></svg>
-<div style="min-width:0"><div class="ttl" style="font-size:14px">Compare the three reflectors</div><div class="sub">Night sky, 2 of 3 read</div></div>
-<span style="margin-left:auto;flex:none"><button class="btn quiet">Stop</button></span>
-</div></section>
-<section class="hcard"><div class="task">
-<svg role="img" aria-label="Waiting for a choice" width="28" height="28" viewBox="0 0 30 30" style="flex:none"><circle cx="15" cy="15" r="11.5" fill="none" stroke="#E06A12" stroke-width="3.5"/><circle cx="15" cy="15" r="4" fill="#E06A12"/></svg>
-<div style="min-width:0"><div class="ttl" style="font-size:14px">Flights, Boston to Beijing</div><div class="sub">Oct 9 to 18, 4 found</div></div>
-<span style="margin-left:auto;flex:none"><button class="btn">Choose</button></span>
-</div></section>
-<section class="hcard"><div class="task">
-<svg role="img" aria-label="Done" width="28" height="28" viewBox="0 0 30 30" style="flex:none"><circle cx="15" cy="15" r="11.5" fill="#15171A" stroke="#15171A" stroke-width="3.5"/><path d="m9.5 15.3 3.7 3.7 7.3-8" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<div style="min-width:0"><div class="ttl" style="font-size:14px">Sort out Downloads</div><div class="sub">38 sorted, 6 duplicates set aside</div></div>
-<span style="margin-left:auto;flex:none"><button class="btn quiet"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5.5 3 2.5 6l3 3"/><path d="M2.5 6h6.7a4 4 0 0 1 0 8H7"/></svg><span>Undo</span></button></span>
-</div></section>
-</div>
-</div>
+<section class="cover" style="left:140px;top:480px;width:272px;height:236px"><img src="img/temple.jpg" alt="Tower above a lake in Beijing"><div class="cover-scrim"></div><div class="cover-txt"><div><div class="cover-name">Beijing in October</div><div class="cover-meta">23 things, 5 new</div></div></div></section>
+<section class="cover" style="left:436px;top:480px;width:272px;height:236px"><img src="img/coffee.jpg" alt="Espresso in a red cup"><div class="cover-scrim"></div><div class="cover-txt"><div><div class="cover-name">Coffee corner</div><div class="cover-meta">New, 3 things</div></div></div></section>
+<section class="cover" style="left:732px;top:480px;width:272px;height:236px"><img src="img/cat.jpg" alt="Tabby cat looking at the camera" style="object-position:50% 25%"><div class="cover-scrim"></div><div class="cover-txt"><div><div class="cover-name">Miso</div><div class="cover-meta">31 things</div></div></div></section>
+<section class="cover" style="left:1028px;top:480px;width:272px;height:236px"><img src="img/flower.jpg" alt="Orange dahlia"><div class="cover-scrim"></div><div class="cover-txt"><div><div class="cover-name">Balcony garden</div><div class="cover-meta">14 things</div></div></div></section>
 
-</div>
-
-<button class="vring" aria-label="Hold to talk"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="7" stroke="#F4F3EF" stroke-width="3.4"></circle></svg></button>
-</div>
+<div class="fade"></div><nav class="dock glass"><button class="dock-b on"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 7.2 8 3l5 4.2V13H3z"/><path d="M6.5 13V9.5h3V13"/></svg><span>Home</span></button><button class="dock-b"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M2.5 9.5 4 3.5h8l1.5 6v3h-11z"/><path d="M2.5 9.5h3.2l.8 1.5h3l.8-1.5h3.2"/></svg><span>Just in</span><span class="badge">14</span></button><button class="dock-b dock-voice" aria-label="Hold to talk"><svg aria-hidden="true" width="62" height="42" viewBox="0 0 64 44" fill="none" stroke="#16181B" stroke-linecap="round"><circle cx="32" cy="22" r="9" stroke-width="5.500"></circle><path d="M17.300 13.500a17 17 0 0 0 0 17M46.700 13.500a17 17 0 0 1 0 17" stroke-width="2.600" stroke-opacity=".55"></path><path d="M10.700 9.700a24.600 24.600 0 0 0 0 24.600M53.300 9.700a24.600 24.600 0 0 1 0 24.600" stroke-width="2.600" stroke-opacity=".22"></path></svg><span>Hold to talk</span></button><button class="dock-b"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" style="flex:none"><circle cx="10" cy="10" r="6.750" stroke="currentColor" stroke-opacity=".28" stroke-width="2.500"></circle><path d="M10 3.250a6.750 6.750 0 1 1-5.850 10.120" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"></path></svg><span>Doing for you</span><span class="badge quiet">3</span></button><button class="dock-b"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="7" cy="7" r="4.2"/><path d="m13 13-2.9-2.9"/></svg><span>Find</span></button></nav>
 </div>
 
 </body></html>

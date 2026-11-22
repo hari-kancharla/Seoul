@@ -14,6 +14,12 @@ The repository holds the docs, the tokens and the reference screens.
 
 Session S00 in `docs/BUILD_PLAN.md`.
 
+- Nov 22, 2026, from the owner: the look changed to "Open desk" (no sidebar, glass pills, a dock, no colored lines). `docs/DESIGN.md`, `design/tokens.css` and `design/reference/` are new. S01 was built against the earlier look, so S01A comes before S02. Catch was added as S27A. The third view is now called Notes. The interface name for handed off jobs is "Doing for you".
+
+- Nov 22, 2026, from the owner: Seoul sorts on its own. Law 2 changed: sure things are added without asking and listed in Just in with Undo all, unsure things wait with a guess. New section "What Seoul does on its own" in PRODUCT.md and "Just in, Tidy and understanding" in ARCHITECTURE.md. S13, S14 and S15 were rewritten, S15A was added, S37 and S38 grew. `justin.png` shows the new screen.
+
+- Nov 22, 2026, from the owner: voice and intelligence must match the best products, and privacy is not a reason to use weaker models. Laws 4 and 5 changed. Seoul now hears, understands and thinks with online models through roles (new Models section in ARCHITECTURE.md). Voice is free speech through one agent that goes places, does things, sorts and lays out, by holding a key or in a live conversation. On-device models are the offline fallback only. New sessions S12A, S17A, S18A, S28A. S13, S17, S18, S27, S34, S35 and S38 changed.
+
 - After S01: S00 and S07 from round 1, then S02 once S00 and S01 are merged.
 
 ## Decisions made along the way
