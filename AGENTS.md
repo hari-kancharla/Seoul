@@ -10,7 +10,7 @@ Read this whole file before writing code. The most important rules come first.
 4. Never invent a look. The pictures in `design/reference/` and the rules in `docs/DESIGN.md` are the design. If a screen has no reference, build it from the existing cards and tokens and say so.
 5. Never edit a reference picture, a test fixture or a pass threshold to make a check pass.
 6. Never add a dependency that is not in `docs/ARCHITECTURE.md` without asking first.
-7. Never add sticky notes, chat bubbles, gradient backgrounds, glass or blur on content, monospace text, uppercase labels, emoji, sparkle icons, stat tiles, dashed rules, rotated or scattered cards.
+7. Never add a sidebar, colored lines or dots, anything that looks like a transit map or a to-do app, sticky notes, chat bubbles, gradient backgrounds, glass or blur on content, a microphone icon, monospace text, uppercase labels, emoji, sparkle icons, stat tiles, dashed rules, rotated or scattered cards. The full list is under Never in `docs/DESIGN.md`.
 8. Never write these words in the interface: AI, smart, magic, assistant, copilot, second brain, supercharge, welcome back. No em dashes and no semicolons in interface text.
 9. Never add analytics, tracking, remote logging or a hosted database.
 10. Never send user content off the device unless the user added a key for that purpose and the screen says what is sent.
@@ -32,7 +32,7 @@ Read this whole file before writing code. The most important rules come first.
 
 Node 24. `npm ci` in `app/`. Scripts appear as the plan builds them. A script that does not exist yet is not an error before its session.
 
-The app is built and tested on the Linux machine. Sessions S07, S23 to S28 and S36 to S38 build the Swift shell and run on a macOS machine. If one of those starts on Linux, stop and tell the owner to restart it with macOS chosen.
+The app builds and tests on Linux or macOS. Sessions S07, S23 to S28, S27A and S36 to S38 build the Swift shell and need macOS with the Xcode command line tools. If you are on Linux for one of those, stop and tell the owner.
 
 | Command | What it does | From session |
 |---|---|---|
@@ -70,12 +70,12 @@ TypeScript strict. No semicolons. Named exports. One component per file. Views r
 
 ## Where things are
 
-`app/src/core` things, spaces, commands, history, store. `app/src/platform` demo, web and the Mac bridge client. `app/src/views` the screens. `app/src/cards` one component per thing kind. `app/src/voice` ears, planner, pill. `app/src/tidy` duplicates, matching, proposals. `shell-mac` the Swift host. `design` tokens and reference screens. `docs` the product, design, architecture, plan and state.
+`app/src/core` things, spaces, commands, history, store. `app/src/platform` demo, web and the Mac bridge client. `app/src/chrome` the top pills and the dock. `app/src/views` the screens. `app/src/cards` one component per thing kind. `app/src/voice` ears, planner, pill. `app/src/tidy` duplicates, matching, proposals. `shell-mac` the Swift host. `design` tokens and reference screens. `docs` the product, design, architecture, plan and state.
 
 ## The five laws of the product
 
 1. Seoul never deletes, moves or renames a user's file.
-2. Tidy proposes. The user accepts. One accept is one undo.
+2. Seoul acts on its own only inside Seoul, only when it is sure, and in the open: every automatic add, name, group or new space is listed in Just in and undone with one Undo. Not sure means it asks. Never loosen the bar for "sure" to make more things file themselves.
 3. Watching tabs, folders or screenshots is chosen per source, and a screen lists what is watched.
 4. Everything stays on the device unless the user adds a key.
 5. No chat window, no spoken replies, no persona. Seoul acts and shows the result. When unclear, it shows choices.

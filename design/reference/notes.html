@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Seoul Notes</title>
+<style>
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:block;src:url(fonts/SchibstedGrotesk.woff2) format('woff2')}
+html,body{margin:0;background:#F3F4F5}
+
+.app{position:relative;width:1440px;height:900px;box-sizing:border-box;background:#F3F4F5;color:#16181B;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:13px;line-height:18px;overflow:hidden;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer;margin:0;border:none;background:transparent;padding:0}
+img{display:block}
+h1,h2,p{margin:0}
+
+
+.glass{background:rgba(255,255,255,0.66);-webkit-backdrop-filter:blur(30px) saturate(1.7);backdrop-filter:blur(30px) saturate(1.7);box-shadow:0 0 0 1px rgba(22,24,27,0.07),0 1px 2px rgba(22,24,27,0.06),0 12px 30px -8px rgba(22,24,27,0.20)}
+.bar{position:absolute;top:16px;display:flex;align-items:center;gap:8px;z-index:6}
+.bar.l{left:20px}
+.bar.r{right:20px}
+.bar.c{left:50%;transform:translateX(-50%)}
+.caps{display:flex;align-items:center;height:40px;border-radius:20px;padding:0 4px;gap:2px}
+.cap-b{height:32px;padding:0 13px;border-radius:16px;color:#3A3F46;font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.cap-b.on{background:rgba(22,24,27,0.09);color:#16181B;font-weight:700}
+.cap-b.ink{color:#16181B}
+.cap-div{width:1px;height:16px;background:rgba(22,24,27,0.14);flex:none}
+.cap-round{width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.caps.title{padding:0 14px 0 6px;gap:9px;color:#5C6169}
+.title-th{width:28px;height:28px;border-radius:14px;object-fit:cover;flex:none}
+.title-n{font-size:16px;line-height:20px;font-weight:800;letter-spacing:-.02em;color:#16181B;white-space:nowrap}
+.title-sub{font-size:14px;font-weight:600;color:#5C6169;white-space:nowrap}
+.btn{height:36px;padding:0 16px;border-radius:18px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.btn{background:rgba(22,24,27,0.055);color:#16181B}
+.btn.dark{background:#16181B;color:#F3F4F5}
+.btn.lg{height:44px;padding:0 22px;border-radius:22px;font-size:15px}
+.btn.on-photo{background:#FFFFFF;color:#16181B}
+.btn.on-glass{background:rgba(255,255,255,.22);color:#FFFFFF}
+
+
+.dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);height:74px;border-radius:28px;padding:0 9px;display:flex;align-items:center;gap:2px;z-index:6}
+.dock-b{position:relative;width:84px;height:58px;border-radius:19px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;line-height:13px;font-weight:600;white-space:nowrap}
+.dock-b{color:#3A3F46}
+.dock-b.on{background:rgba(22,24,27,0.09);color:#16181B}
+.dock-voice{width:100px;gap:0;color:#16181B}
+.dock-voice svg{margin-top:-5px;margin-bottom:-1px}
+.fade{position:absolute;left:0;right:0;bottom:0;height:128px;background:linear-gradient(to bottom,rgba(243,244,245,0),#F3F4F5 82%);z-index:5;pointer-events:none}
+.badge{position:absolute;top:3px;left:47px;min-width:16px;height:16px;border-radius:8px;background:#16181B;color:#F3F4F5;font-size:10px;line-height:16px;font-weight:700;text-align:center;padding:0 4px;box-shadow:0 0 0 2px #FFFFFF}
+.badge.quiet{background:#5C6169}
+
+
+.card{position:absolute;background:#FFFFFF;border-radius:16px;box-shadow:0 1px 1px rgba(22,24,27,0.04),0 2px 5px rgba(22,24,27,0.05),0 12px 26px -12px rgba(22,24,27,0.16);overflow:hidden;display:flex;flex-direction:column}
+.shot{position:absolute;display:flex;flex-direction:column}
+.ph{border-radius:16px;box-shadow:0 1px 2px rgba(22,24,27,0.10),0 14px 30px -12px rgba(22,24,27,0.30);width:100%;object-fit:cover;flex:none}
+.shot-cap{padding:10px 2px 0 2px;display:flex;flex-direction:column;gap:1px}
+.pad{padding:18px 20px 20px 20px;display:flex;flex-direction:column;gap:9px}
+.ttl{font-size:16px;line-height:20px;font-weight:700;letter-spacing:-.015em;color:#16181B}
+.ttl.sm{font-size:14px;line-height:18px}
+.sub{font-size:12.5px;line-height:16px;color:#5C6169;font-weight:500;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.txt{font-size:14px;line-height:21px;color:#3A3F46}
+.kind{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#5C6169}
+.fav{width:18px;height:18px;border-radius:5px;flex:none;background:rgba(22,24,27,0.09);color:#3A3F46;font-size:11px;line-height:18px;font-weight:700;text-align:center}
+.check{display:flex;align-items:center;gap:10px;font-size:14px;line-height:20px;color:#16181B}
+.check.done{color:#5C6169;text-decoration:line-through}
+.box{width:18px;height:18px;border-radius:9px;border:1.5px solid rgba(22,24,27,0.30);flex:none;display:flex;align-items:center;justify-content:center}
+.box.on{background:#16181B;border-color:#16181B;color:#FFFFFF}
+.row{display:flex;align-items:center;gap:10px}
+.thumb{border-radius:10px;object-fit:cover;flex:none}
+.tabrow{display:flex;align-items:center;gap:10px;height:28px;font-size:14px;font-weight:500;color:#16181B;white-space:nowrap;overflow:hidden}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;background:rgba(22,24,27,0.055);font-size:12.5px;font-weight:600;color:#3A3F46;white-space:nowrap}
+.sky-t{position:absolute;left:10px;bottom:8px;font-size:11px;line-height:14px;font-weight:700;color:#16181B}
+
+
+.cover{position:absolute;border-radius:24px;overflow:hidden;box-shadow:0 1px 2px rgba(22,24,27,0.10),0 14px 30px -12px rgba(22,24,27,0.30);background:#0B0D10}
+.cover>img{width:100%;height:100%;object-fit:cover}
+.cover-scrim{position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(to bottom,rgba(8,10,12,0),rgba(8,10,12,0.62))}
+.cover-txt{position:absolute;left:22px;right:22px;bottom:18px;color:#FFFFFF;display:flex;align-items:flex-end;gap:12px}
+.cover-name{font-size:23px;line-height:27px;font-weight:800;letter-spacing:-.03em;word-spacing:.06em;white-space:nowrap}
+.cover-meta{font-size:13px;line-height:18px;font-weight:500;color:rgba(255,255,255,.82);white-space:nowrap}
+
+.col{position:absolute;left:200px;top:96px;width:680px}
+.pt{font-size:52px;line-height:56px;font-weight:800;letter-spacing:-.045em}
+.pp{font-size:17px;line-height:29px;color:#16181B;margin-top:18px}
+.il{display:inline-block;padding:0 9px 0 5px;border-radius:13px;background:rgba(22,24,27,0.09);font-weight:600;font-size:16px;line-height:25px;white-space:nowrap}
+.il img{display:inline-block;width:17px;height:17px;border-radius:9px;object-fit:cover;vertical-align:-3px;margin-right:6px;box-shadow:0 0 0 1px rgba(22,24,27,0.14)}
+.il svg{vertical-align:-2px;margin:0 6px 0 4px}
+.pphoto{margin-top:24px;width:680px;height:300px;border-radius:20px;object-fit:cover;box-shadow:0 1px 2px rgba(22,24,27,0.10),0 14px 30px -12px rgba(22,24,27,0.30)}
+.pcap{font-size:13px;line-height:18px;color:#5C6169;font-weight:500;margin-top:10px}
+.pembed{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.ecard{background:#FFFFFF;border-radius:16px;box-shadow:0 1px 1px rgba(22,24,27,0.04),0 2px 5px rgba(22,24,27,0.05),0 12px 26px -12px rgba(22,24,27,0.16);overflow:hidden}
+.side{position:absolute;left:960px;top:112px;width:300px}
+.lkh{font-size:13px;line-height:18px;font-weight:700;color:#5C6169;margin:0 0 10px 0}
+.lk{display:flex;align-items:center;gap:13px;height:58px;white-space:nowrap}
+.lk-tile{width:60px;height:46px;border-radius:12px;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(22,24,27,0.10),0 14px 30px -12px rgba(22,24,27,0.30);position:relative}
+.lk-tile.obj{width:46px;margin-right:14px;background:#FFFFFF;box-shadow:0 1px 1px rgba(22,24,27,0.04),0 2px 5px rgba(22,24,27,0.05),0 12px 26px -12px rgba(22,24,27,0.16)}
+.lk-tile img{width:100%;height:100%;object-fit:cover}
+.lk-t{font-size:14px;line-height:19px;font-weight:600}
+.lk-s{font-size:12.5px;line-height:16px;font-weight:500;color:#5C6169}
+.nl{display:flex;align-items:center;height:34px;padding:0 12px;margin-left:-12px;border-radius:11px;font-size:14px;font-weight:600;color:#3A3F46;white-space:nowrap}
+.nl.on{background:rgba(22,24,27,0.09);color:#16181B;font-weight:700}
+
+</style></head>
+<body>
+<!-- theme:light title:Page -->
+<div class="app">
+<div class="bar l"><button class="cap-round glass" aria-label="Home"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="12" fill="#16181B"></circle><circle cx="12" cy="12" r="5" stroke="#F3F4F5" stroke-width="3"></circle></svg></button>
+<div class="caps glass title"><img class="title-th" src="img/startrails.jpg" alt=""><span class="title-sub">Night sky</span><span style="display:flex;margin:0 -3px"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></span><span class="title-n">Saturday launch</span><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></div></div>
+<div class="bar c"><div class="caps glass"><button class="cap-b"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="2.5" y="2.5" width="5" height="6" rx="1.2"/><rect x="9.5" y="2.5" width="4" height="4" rx="1.2"/><rect x="2.5" y="10.5" width="5" height="3" rx="1.2"/><rect x="9.5" y="8.5" width="4" height="5" rx="1.2"/></svg><span>Board</span></button><button class="cap-b"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="3.5" cy="8" r="1.6"/><circle cx="12.5" cy="3.5" r="1.4"/><circle cx="12.5" cy="12.5" r="1.4"/><path d="M5.1 8h2.4c1.2 0 1.6-.6 1.6-1.8V5c0-1 .5-1.5 1.5-1.5h.5M7.5 8c1.2 0 1.6.6 1.6 1.8V11c0 1 .5 1.5 1.5 1.5h.5"/></svg><span>Mind map</span></button><button class="cap-b on"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M4 2.5h5.5L12 5v8.5H4z"/><path d="M6 7h4M6 9.5h4M6 12h2.5"/></svg><span>Notes</span></button></div></div>
+<div class="bar r"><div class="caps glass"><button class="cap-b ink"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M8 3v10M3 8h10"/></svg><span>Add</span></button></div></div>
+
+<article class="col">
+<h1 class="pt">Saturday launch</h1>
+<p class="pp">Launch is at 8:14 pm from Pad 40. Leave by 6 so we are parked before the gates fill up. The forecast clears after 6 pm, so the sky should be open by the time it goes.</p>
+<p class="pp">Bring the 130 mm from the <span class="il"><svg aria-hidden="true" width="12" height="15" viewBox="0 0 40 50" fill="none"><path d="M4 3h21l11 11v33H4z" fill="#5C6169"></path></svg>Telescope shortlist</span> and stop at the <span class="il"><img src="img/terrain.jpg" alt="">Dark sky lookout</span> on the way back. Read <span class="il"><img src="img/hubble.jpg" alt="">Deep field</span> again before we go. It is the picture that started all this.</p>
+<img class="pphoto" src="img/rocket.jpg" alt="Rocket on the launch pad at dusk" style="object-position:50% 62%">
+<div class="pcap">Pad 40 at dusk, the evening before a launch</div>
+<div class="pembed">
+<div class="ecard"><div class="pad"><div class="ttl">Before Saturday</div>
+<div class="check done"><span class="box on"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m3.5 8.3 3 3 6-6.6"/></svg></span><span>Charge the tracker</span></div>
+<div class="check done"><span class="box on"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m3.5 8.3 3 3 6-6.6"/></svg></span><span>Red flashlight</span></div>
+<div class="check"><span class="box"></span><span>Pack the 130 mm</span></div>
+<div class="check"><span class="box"></span><span>Check the sky at 5 pm</span></div></div></div>
+<div class="ecard"><div style="height:104px">
+<div style="display:grid;grid-template-columns:repeat(3,1fr);height:100%;background:linear-gradient(90deg,#C9D4E0 8%,#F0B98A 52%,#16233F 90%)">
+<div style="position:relative"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 104 104" preserveAspectRatio="xMidYMid meet" fill="none"><path d="M24 50h34a11 11 0 0 0 1.500-21.900A15 15 0 0 0 31 31.500 9.500 9.500 0 0 0 24 50z" fill="#FFFFFF" fill-opacity=".92"></path><path d="M50 66h28a8 8 0 0 0 1-15.900A11 11 0 0 0 58 52.500 7 7 0 0 0 50 66z" fill="#FFFFFF" fill-opacity=".7"></path></svg><span class="sky-t" style="color:#16181B">5 pm</span></div>
+<div style="position:relative"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 104 104" preserveAspectRatio="xMidYMid meet" fill="none"><circle cx="60" cy="40" r="13" fill="#FFF3D6"></circle><path d="M22 62h26a8 8 0 0 0 1-15.900A11 11 0 0 0 28 48.500 7 7 0 0 0 22 62z" fill="#FFFFFF" fill-opacity=".8"></path></svg><span class="sky-t" style="color:#16181B">6 pm</span></div>
+<div style="position:relative"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 104 104" preserveAspectRatio="xMidYMid meet" fill="none"><path d="M60 50a15 15 0 0 1-17.400-22.200A15 15 0 1 0 60 50z" fill="#F4E9C8"></path><g fill="#FFFFFF"><circle cx="28" cy="24" r="1.300"></circle><circle cx="70" cy="20" r="1.500"></circle><circle cx="78" cy="46" r="1.100"></circle><circle cx="34" cy="60" r="1.200"></circle><circle cx="66" cy="66" r="1"></circle><circle cx="22" cy="44" r="1"></circle></g></svg><span class="sky-t" style="color:#FFFFFF">8 pm</span></div>
+</div>
+</div><div class="pad" style="padding:13px 18px 15px 18px;gap:3px"><div class="ttl">Clear after 6 pm</div><div class="sub"><span class="fav">S</span><span>Saturday sky forecast</span></div></div></div>
+</div>
+</article>
+
+<aside class="side" style="top:104px">
+<div class="lkh">Notes in Night sky</div>
+<div class="nl on">Saturday launch</div>
+<div class="nl">Why the stars trail</div>
+<div class="nl">Telescope shortlist</div>
+<div class="lkh" style="margin-top:26px">Mentioned in</div>
+<div class="lk"><div class="lk-tile obj"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 34 34" fill="none"><circle cx="9" cy="10" r="4.500" fill="#16181B"></circle><path d="m7 10 1.500 1.500L11.200 8.500" stroke="#FFFFFF" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="9" cy="23" r="3.750" stroke="rgba(22,24,27,0.30)" stroke-width="1.500"></circle><path d="M17 10h12M17 23h9" stroke="#5C6169" stroke-width="2.500" stroke-linecap="round"></path></svg></div><div><div class="lk-t">Before Saturday</div><div class="lk-s">List in This weekend</div></div></div>
+<div class="lk"><div class="lk-tile"><img src="img/startrails.jpg" alt=""></div><div><div class="lk-t">First try, 22 minutes</div><div class="lk-s">Photo in Learn</div></div></div>
+<div class="lk"><div class="lk-tile obj"><svg aria-hidden="true" width="22" height="27" viewBox="0 0 40 50" fill="none"><path d="M4 3h21l11 11v33H4z" fill="#E9EBEE"></path><path d="M25 3l11 11H25z" fill="#C3C7CD"></path><path d="M11 26h18M11 33h18M11 40h11" stroke="#5C6169" stroke-width="2.500" stroke-linecap="round"></path></svg></div><div><div class="lk-t">Why the stars trail</div><div class="lk-s">Note in Learn</div></div></div>
+<div class="lkh" style="margin-top:22px">Mentions</div>
+<div class="lk"><div class="lk-tile obj"><svg aria-hidden="true" width="22" height="27" viewBox="0 0 40 50" fill="none"><path d="M4 3h21l11 11v33H4z" fill="#E9EBEE"></path><path d="M25 3l11 11H25z" fill="#C3C7CD"></path><path d="M11 26h18M11 33h18M11 40h11" stroke="#5C6169" stroke-width="2.500" stroke-linecap="round"></path></svg></div><div><div class="lk-t">Telescope shortlist</div><div class="lk-s">Note in Gear</div></div></div>
+<div class="lk"><div class="lk-tile"><img src="img/terrain.jpg" alt=""></div><div><div class="lk-t">Dark sky lookout</div><div class="lk-s">Place in Places</div></div></div>
+<div class="lk"><div class="lk-tile"><img src="img/hubble.jpg" alt=""></div><div><div class="lk-t">Deep field</div><div class="lk-s">Photo in Learn</div></div></div>
+</aside>
+<div class="fade"></div><nav class="dock glass"><button class="dock-b"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 7.2 8 3l5 4.2V13H3z"/><path d="M6.5 13V9.5h3V13"/></svg><span>Home</span></button><button class="dock-b"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M2.5 9.5 4 3.5h8l1.5 6v3h-11z"/><path d="M2.5 9.5h3.2l.8 1.5h3l.8-1.5h3.2"/></svg><span>Just in</span><span class="badge">14</span></button><button class="dock-b dock-voice" aria-label="Hold to talk"><svg aria-hidden="true" width="62" height="42" viewBox="0 0 64 44" fill="none" stroke="#16181B" stroke-linecap="round"><circle cx="32" cy="22" r="9" stroke-width="5.500"></circle><path d="M17.300 13.500a17 17 0 0 0 0 17M46.700 13.500a17 17 0 0 1 0 17" stroke-width="2.600" stroke-opacity=".55"></path><path d="M10.700 9.700a24.600 24.600 0 0 0 0 24.600M53.300 9.700a24.600 24.600 0 0 1 0 24.600" stroke-width="2.600" stroke-opacity=".22"></path></svg><span>Hold to talk</span></button><button class="dock-b"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" style="flex:none"><circle cx="10" cy="10" r="6.750" stroke="currentColor" stroke-opacity=".28" stroke-width="2.500"></circle><path d="M10 3.250a6.750 6.750 0 1 1-5.850 10.120" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"></path></svg><span>Doing for you</span><span class="badge quiet">3</span></button><button class="dock-b"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="7" cy="7" r="4.2"/><path d="m13 13-2.9-2.9"/></svg><span>Find</span></button></nav>
+</div>
+
+</body></html>
