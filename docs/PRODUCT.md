@@ -83,7 +83,7 @@ What nobody found does: take in tabs, files, photos and notes together, show the
 
 ## Why it could fail (do not hide these)
 
-1. **Breadth.** Eight parts from one person. Muse's own retrospective blames drifting toward an everything app. The answer is the release order below. The first release must stand alone.
+1. **Breadth.** Nine parts from one person. Muse's own retrospective blames drifting toward an everything app. The answer is the release order below. The first release must stand alone.
 2. **The platforms.** Each assistant and browser covers a slice. Seoul wins only by joining the slices and by looking and feeling better.
 3. **Trust.** Seoul now acts without asking, so one wrong move or one lost file ends it. That is why the bar for "sure" is a number checked by a test, why every automatic act is listed and undoable, and why nothing automatic ever reaches a file on disk. In a 2026 study of agents harming files, about four in ten incidents were deletions.
 4. **No channel.** Pretty personal canvases (Muse, Kosmik) died from lack of growth, not lack of polish. Put a build in front of strangers at release one.
@@ -105,7 +105,7 @@ No setup screens. One card asks to look at open tabs. One system permission. Wit
 
 ## Release order
 
-All eight parts get built. The order puts first what only Seoul does.
+All nine parts get built. The order puts first what only Seoul does.
 
 - **Release 1:** Board, Just in with Tidy (sorting on its own, new spaces, covers and previews picked by Seoul, learning from corrections), Home, Pick up, Find, undo everywhere, six voice commands each with a typed twin, export to plain files. On the Mac with real tabs and Catch, plus a web demo.
 - **Release 2:** Map, Notes with links between things.

@@ -38,7 +38,8 @@ The proof list lives in AGENTS.md only.
 **S00 Spike.** Throwaway code in `spike/`. Prove the four risky choices before anything is built on them.
 Pass: (1) 2,000 nodes pan and zoom on React Flow 13 with Vite 8 in headless Chromium, and the median and worst frame times are printed and saved as the speed baseline for this build machine. The cloud machine has no real graphics card, so there is no fixed number to hit here. If the median is over 50ms, report it and the owner runs the same script on a Mac before anything is changed. (2) A database on opfs-sahpool keeps its rows after a reload in Chromium and in WebKit under Playwright. If Playwright's WebKit on Linux has no OPFS at all, say so, keep the Chromium result, and note that WebKit gets checked on the Mac machine in S07. (3) 20 sample notes go through TipTap markdown out and back, and every difference is listed. (4) Moonshine transcribes one bundled clip in the browser, time printed. Write the numbers in `docs/SPIKE.md`. If one fails, stop and report with an alternative.
 
-**S01 Tooling.** `app/` with Vite, React, TypeScript. Tailwind 4 reading `design/tokens.css`. The font shipped with the app. Biome. Vitest. Playwright. CI. Scripts for the three rules: tokens only, no banned words, no file over 300 lines. Also the Linux document in `.devin/blueprint.yaml`, written from the reference at https://docs.devin.ai/onboard-devin/environment/blueprint-reference.md: steps start at the repository root so `cd app` first, `maintenance` installs dependencies, and `knowledge` lists the check, test and build commands.Pass: `npm ci` then `npm run check` pass locally and in CI. Each rule script fails on a planted violation in a test. The blueprint builds a snapshot without errors.
+**S01 Tooling.** `app/` with Vite, React, TypeScript. Tailwind 4 reading `design/tokens.css`. The font shipped with the app. Biome. Vitest. Playwright. CI. Scripts for the three rules: tokens only, no banned words, no file over 300 lines. Also the Linux document in `.devin/blueprint.yaml`, written from the reference at https://docs.devin.ai/onboard-devin/environment/blueprint-reference.md: steps start at the repository root so `cd app` first, `maintenance` installs dependencies, and `knowledge` lists the check, test and build commands.
+Pass: `npm ci` then `npm run check` pass locally and in CI. Each rule script fails on a planted violation in a test. The blueprint builds a snapshot without errors.
 
 **S01A New look base.** Bring the S01 scaffold in line with the look in DESIGN.md. Replace the shipped font with `design/reference/fonts/SchibstedGrotesk.woff2` (weights 400 to 800) and set the font face range to match. Rewrite `app/src/styles/theme.css` to the token names now in `design/tokens.css` and to the type scale in DESIGN.md. Remove mappings for tokens that no longer exist. Add a `glass` utility that follows the Chrome section of DESIGN.md, with the solid fallback. Keep the three rule scripts passing.
 Pass: `npm run check` and the end to end smoke test pass. A test proves weight 800 renders from the shipped font. No class in the app refers to a token that is not in `design/tokens.css`.
@@ -105,7 +106,7 @@ Pass: matches `voice.png`. A recorded clip in the fixtures is transcribed and ru
 
 ## Stage 4. Home and first run
 
-**S19 Home.** The hero cover of the space used last with "Pick up where you left off", the Just in card, the card for the handed off job that needs the person, and the other spaces as covers.
+**S19 Home.** The hero cover of the space used last with "Pick up where you left off", the Just in card, the Doing for you card with up to two jobs, and the other spaces as covers with the New mark where Seoul made the space.
 Pass: matches `home.png`. A test clicks each part and lands on the right screen.
 
 **S20 First run.** The one card that offers to look at open tabs, the sample space when the answer is no, empty states with one sentence and one button, the screen that lists what is watched with a switch for each.
@@ -157,7 +158,7 @@ Pass: a test moves a leaf on the Map and finds its section changed on the Board.
 **S31 Writing.** The Notes view: the list of the space's notes and one open in TipTap. Markdown in and out.
 Pass: matches `notes.png`. The 20 note fixture round-trips with only the differences approved in `docs/SPIKE.md`.
 
-**S32 Links.** Type `[[` to link any thing. Names on a quiet fill in the text. "Mentioned in" and "Mentions".
+**S32 Links.** Type `[[` to link any thing. When typed words equal a thing's name, offer it as a link. A link is the small pill from DESIGN.md that wears the thing's picture. "Mentioned in" and "Mentions".
 Pass: tests add and remove a link and find both lists right on both sides.
 
 **S33 Things inside notes.** Any thing embedded in a note as its card.

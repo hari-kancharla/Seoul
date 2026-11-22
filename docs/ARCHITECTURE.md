@@ -97,7 +97,7 @@ Undo walks back only entries the person caused or accepted (`user`, `voice`, `ti
 
 The command bar, every button, every drag and every spoken request call the same commands. A model can only call commands on an allowlist, and the bus enforces it: a call with origin `voice` or `task` for a command not on the list is refused. The allowlist schemas are exported as the tool list.
 
-First data commands: thing.add, thing.edit, thing.move, thing.setAside, section.make, section.rename, section.move, space.make, space.rename, space.setCover, space.nest, link.make, link.remove, tidy.apply. First actions: view.show, view.flyTo, find, pickup.open, task.start, task.stop.
+First data commands: thing.add, thing.edit, thing.move, thing.setAside, section.make, section.rename, section.move, space.make, space.nest, link.make, link.remove, tidy.apply. S15 adds space.rename and S15A adds space.setCover. First actions: view.show, view.flyTo, find, pickup.open, task.start, task.stop.
 
 There is no command that deletes from disk. `thing.setAside` hides a thing and can be undone.
 

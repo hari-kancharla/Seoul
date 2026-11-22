@@ -70,7 +70,7 @@ TypeScript strict. No semicolons. Named exports. One component per file. Views r
 
 ## Where things are
 
-`app/src/core` things, spaces, commands, history, store. `app/src/platform` demo, web and the Mac bridge client. `app/src/chrome` the top pills and the dock. `app/src/views` the screens. `app/src/cards` one component per thing kind. `app/src/voice` ears, planner, pill. `app/src/tidy` duplicates, matching, proposals. `shell-mac` the Swift host. `design` tokens and reference screens. `docs` the product, design, architecture, plan and state.
+`app/src/core` things, spaces, commands, history, store. `app/src/platform` demo, web and the Mac bridge client. `app/src/chrome` the top pills and the dock. `app/src/views` the screens. `app/src/cards` one component per thing kind. `app/src/voice` ears, planner, pill. `app/src/tidy` understanding, duplicates, scoring, new spaces, covers, lessons. `shell-mac` the Swift host. `design` tokens and reference screens. `docs` the product, design, architecture, plan and state.
 
 ## The five laws of the product
 
