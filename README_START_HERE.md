@@ -1,6 +1,6 @@
 # Seoul: start here
 
-This repository is everything a coding agent needs to build Seoul. You run 45 sessions by pasting prompts from `PROMPTS.md`, one after another.
+This repository is everything a coding agent needs to build Seoul. You run 49 sessions by pasting prompts from `PROMPTS.md`, one after another.
 
 It was first set up for Devin. It now works with any agent that reads `AGENTS.md`. The steps below are written for the Codex app on your Mac, read from OpenAI's own docs on Nov 22, 2026. If a button name has moved, look for the same words.
 
@@ -14,7 +14,7 @@ It was first set up for Devin. It now works with any agent that reads `AGENTS.md
 | `docs/PRODUCT.md` | What Seoul is, who it is for, the five laws |
 | `docs/DESIGN.md` | The look, the words, the motion, the speed budgets |
 | `docs/ARCHITECTURE.md` | How it is built |
-| `docs/BUILD_PLAN.md` | The 45 sessions, each with a pass or fail finish line |
+| `docs/BUILD_PLAN.md` | The 49 sessions, each with a pass or fail finish line |
 | `docs/STATE.md` | Where the build stands. The agent updates it every session |
 | `design/tokens.css` | Every color and shadow, light and dark |
 | `design/reference/` | The ten target screens as pictures and as html |
@@ -94,6 +94,16 @@ If any of the four is missing, do not merge.
 | After S28 | Put the Mac build and the web demo in front of twenty people with too many tabs who are not friends. Write what they did and said in `docs/FEEDBACK.md` |
 | S34 | Add a model key in Seoul's settings. Nothing needs a key before this |
 | S40 | Run the speed script on your MacBook and record the numbers |
+
+## Part 4A. Accounts for the models
+
+Seoul hears and thinks with the best online models. You need accounts with their providers, and they charge for use. You set this up once, in session S12A, and the agent tells you exactly which ones.
+
+1. One gateway account that serves the thinking models and the vectors. One key.
+2. One speech account for hearing. One key.
+3. One account for live conversation, needed at S18A. One key.
+
+Put a spending limit on each account on the provider's site the day you make it. $20 a month each is plenty while building. Keys go in `app/.env.local` on your Mac and nowhere else. Building and testing Seoul yourself should cost a few dollars a month. Settings in the app shows the running cost.
 
 ## Part 5. Money and time
 

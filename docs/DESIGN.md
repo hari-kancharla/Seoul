@@ -102,10 +102,26 @@ No status text in the chrome. No "saved", no privacy line, no hints. The screen 
 
 The Seoul mark is a ring. The voice control is the same ring with two soft arcs on each side, like sound leaving it. It sits in the middle of the dock with the label "Hold to talk" and no background. It is not a microphone icon and not a filled round button.
 
+There are two ways to talk, and both go to the same agent (ARCHITECTURE.md, "Voice and the agent").
+
+**Hold to talk.** Hold the mark, or Right Option on the Mac. One breath, one result. Silent.
+
 - Idle: the ring and its arcs in ink.
-- While held: the ring presses to 94%, and the arcs grow and fade with the level of the voice. The heard words appear in the dock.
-- After release: the dock becomes one pill that shows what was heard in small ink-3 text, starting with "You said:", and what was done in ink at weight 700 with a round check, then Undo. `voice.png` shows this moment. It returns to the dock after 6 seconds, or on the next action. Hover or focus pauses the 6 seconds.
+- While held: the ring presses to 94%, and the arcs grow and fade with the level of the voice. The dock widens into the pill and the heard words appear in it as they are said.
+- While Seoul works, if it takes more than a moment: one arc turns, and the pill says what is happening in three or four words ("Sorting Gear by price").
+- After: the pill shows what was heard in small ink-3 text, starting with "You said:", and what was done in ink at weight 700 with a round check, then Undo. `voice.png` shows this moment. It returns to the dock after 6 seconds, or on the next action. Hover or focus pauses the 6 seconds.
 - Unclear request: the pill shows two to four choices as buttons.
+
+**Live talk.** Click the mark once, or double tap Right Option. A conversation stays open until it is ended.
+
+- The pill stays open. The ring keeps a soft fill-2 disc behind it for as long as Seoul is listening, so it is always clear that it is.
+- The person's words stream in on the first line. The arcs move with their voice.
+- When Seoul speaks, its one sentence shows on the second line in ink as it is said, and the arcs move outward from the ring.
+- Changes happen on the board while the talk goes on. The pill never covers the thing being changed: if it would, the board shifts up first.
+- The pill ends with a round "End" button. Escape and 20 seconds of silence end it too.
+- There is no reference picture for live talk. Build it from the hold to talk pill and these rules, and show the result.
+
+With no network the pill shows one line, "Offline. Simpler mode.", and live talk is unavailable.
 
 No glowing orb, no gradient, no edge glow, no full screen voice mode, no separate toast.
 
@@ -119,6 +135,7 @@ Catch adds what is in front of the person to a space, from any Mac app, without 
 - While listening: the name of what Seoul sees (the file, the tab, the selected files) and the heard words as they come.
 - After: a first line with what was heard in white at 60%, starting with "You said:". A second line with a round check, "Added", the thing's name, "to", the space's cover circle, then the space and section. Then Undo. The word is always "Added", because nothing is moved.
 - If Seoul cannot tell what is in front, the pill says "Nothing to add here" and offers "Add a screenshot".
+- No place named ("add this somewhere"): Seoul picks the place the same way it sorts arrivals and says where it went.
 - If the place is unclear, the pill shows two to four places as buttons.
 - It leaves after 6 seconds. Hover pauses that.
 
@@ -198,7 +215,7 @@ The view is called Mind map in the interface. Files and code may say map.
 
 ## Motion
 
-Seoul must feel fluid. That comes from a few rules kept strictly, not from more animation.
+Seoul must feel fluid everywhere, not on a few screens. That comes from a few rules kept strictly, not from more animation. A change of state with no motion, a jump, a flash or a wait with nothing moving is a bug on any screen, and the session that made it is not done.
 
 **Principles.** Dragging, panning and zooming follow the hand exactly, with no easing and no added inertia. Things move with springs, which can be interrupted and keep their speed. Opacity and color use short tweens. Things travel to where they go. They never vanish in one place and appear in another. The data changes at the first frame and the motion never blocks the next input. Animate the few things that matter and snap the rest.
 
@@ -227,6 +244,13 @@ Seoul must feel fluid. That comes from a few rules kept strictly, not from more 
 - **Things arriving in Just in.** A thing Seoul added on its own drops into its tray (drop), 60ms apart, and the count steps up. **Undo all:** each item leaves its tray (exit), 60ms apart, and the count steps down. With "Ask before adding" on, "Add all to their spaces" sends each item into its space's cover circle, 120ms apart, and the dock shows the result with Undo.
 - **Voice.** On press the ring goes to 94% in 90ms. The dock widens into the pill (drop). Words fade in over 100ms. If work takes more than 150ms an arc turns once every 800ms. On the result, the heard line drops to meta size and the done line rises 6px.
 - **Catch.** The black pill drops from the top (drop). It leaves upward with exit.
+- **When Seoul acts** on a spoken or typed request, the person must be able to follow it with their eyes.
+  - The window goes there first. If the change is off screen or in another space, the board flies or the space opens before anything changes.
+  - Things travel from where they were to where they land (move), 30ms apart. Nothing disappears in one place and appears in another.
+  - A new thing drops into its place (drop) and wears the ink ring for 2 seconds so the eye finds it.
+  - A layout change moves and resizes every thing in scope together (travel), trays grow or shrink with them, and then the board settles so the whole result is in view.
+  - A whole request takes at least 400ms and at most 1.2 seconds of motion, however many things it touched. Past 200 things the rest fade as one layer.
+  - Undo plays the same motion backwards.
 - **Hover** takes 140ms in and 100ms out. **Press** answers on pointer down, not on release.
 - **Setting a thing aside.** It shrinks to 96% and fades (exit). After 100ms the neighbours close up (move). Undo brings it back selected in 180ms.
 
@@ -266,6 +290,7 @@ Measured by the owner on a Mac. The automatic gate is in ARCHITECTURE.md.
 - No main thread stall over 250ms.
 - Pan and zoom hold the screen's full rate with 2,000 cards on an M-series Mac: 120 frames a second on a ProMotion screen, 60 on others. The web view may be held to 60 on some systems. The Mac spike measures this.
 - Search answers in under 100ms a keystroke across 10,000 things.
+- Heard words show within 200ms of being said. A simple spoken request shows its first change within 1.5 seconds of the last word. In live talk Seoul starts to answer within 1 second.
 - Warm start shows the first frame in under 400ms. Cold start is usable in under 1 second.
 - Idle memory under 200 MB in the Mac app.
 
@@ -284,7 +309,8 @@ Measured by the owner on a Mac. The automatic gate is in ARCHITECTURE.md.
 11. The views are called Board, Mind map and Notes. Older text in this repository may say Map and Page.
 12. Jobs Seoul runs are called "Doing for you" in the interface. Docs and code may say handed off or task.
 13. When the interface repeats what the person said, the line starts with "You said:".
-14. What Seoul did by itself is told as a plain fact in the past tense, with a number: "14 new things, sorted into 3 spaces". Never "I sorted", never "Seoul suggests", never a word about how clever it was.
+14. What Seoul says out loud in live talk follows every rule here: one sentence, a fact or one short question, no greeting, no "I", no praise. "Done, three things in Saturday." "Which Beijing, the trip or the recipe."
+15. What Seoul did by itself is told as a plain fact in the past tense, with a number: "14 new things, sorted into 3 spaces". Never "I sorted", never "Seoul suggests", never a word about how clever it was.
 
 ## Never
 

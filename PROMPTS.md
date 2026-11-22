@@ -188,6 +188,19 @@ Open a draft pull request early. Build only what S12 lists. If something is uncl
 You are done when every line under "Pass" for S12 is true and you have shown the proof listed in AGENTS.md.
 ```
 
+### S12A Models
+
+Runs on: any machine
+
+```
+Do session S12A ("Models") from docs/BUILD_PLAN.md.
+Read AGENTS.md and docs/STATE.md first, then the parts of docs/PRODUCT.md, docs/DESIGN.md and docs/ARCHITECTURE.md that this session touches.
+Open a draft pull request early. Build only what S12A lists. If something is unclear or a doc looks wrong, stop and ask me.
+You are done when every line under "Pass" for S12A is true and you have shown the proof listed in AGENTS.md.
+```
+
+Your part: This is where you need accounts and keys. The agent will tell you which providers it picked and give you a file named `app/.env.local.example`. Make the accounts, copy that file to `app/.env.local`, and paste each key on its line. Do it yourself in a text editor. Never paste a key into the chat with the agent and never commit that file. Then ask the agent to run its real-call script and check that every role answers and that the cost it prints is cents, not dollars.
+
 ### S13 Duplicates and understanding
 
 Runs on: any machine
@@ -253,29 +266,57 @@ Open a draft pull request early. Build only what S16 lists. If something is uncl
 You are done when every line under "Pass" for S16 is true and you have shown the proof listed in AGENTS.md.
 ```
 
-### S17 Typed commands
+### S17 The agent
 
 Runs on: any machine
 
 ```
-Do session S17 ("Typed commands") from docs/BUILD_PLAN.md.
+Do session S17 ("The agent") from docs/BUILD_PLAN.md.
 Read AGENTS.md and docs/STATE.md first, then the parts of docs/PRODUCT.md, docs/DESIGN.md and docs/ARCHITECTURE.md that this session touches.
 Open a draft pull request early. Build only what S17 lists. If something is unclear or a doc looks wrong, stop and ask me.
 You are done when every line under "Pass" for S17 is true and you have shown the proof listed in AGENTS.md.
 ```
 
-Your part: Skim `app/test/fixtures/sentences-60.json`. These are the things people will say to Seoul. Add your own if any are missing, before the agent writes the planner.
+Your part: Skim `app/test/fixtures/requests-150.json` before the agent writes the loop. These are the things people will say to Seoul. Add twenty of your own, written exactly the way you really talk, messy on purpose. After it is built, type twenty requests yourself and count how many did the right thing.
 
-### S18 Ears
+### S17A Laying out on request
 
 Runs on: any machine
 
 ```
-Do session S18 ("Ears") from docs/BUILD_PLAN.md.
+Do session S17A ("Laying out on request") from docs/BUILD_PLAN.md.
+Read AGENTS.md and docs/STATE.md first, then the parts of docs/PRODUCT.md, docs/DESIGN.md and docs/ARCHITECTURE.md that this session touches.
+Open a draft pull request early. Build only what S17A lists. If something is unclear or a doc looks wrong, stop and ask me.
+You are done when every line under "Pass" for S17A is true and you have shown the proof listed in AGENTS.md.
+```
+
+Your part: Open the demo board and type five layout requests in your own words. Watch the cards travel. If anything jumps instead of moving, or a card you did not mention moves, send it back.
+
+### S18 Hold to talk
+
+Runs on: any machine
+
+```
+Do session S18 ("Hold to talk") from docs/BUILD_PLAN.md.
 Read AGENTS.md and docs/STATE.md first, then the parts of docs/PRODUCT.md, docs/DESIGN.md and docs/ARCHITECTURE.md that this session touches.
 Open a draft pull request early. Build only what S18 lists. If something is unclear or a doc looks wrong, stop and ask me.
 You are done when every line under "Pass" for S18 is true and you have shown the proof listed in AGENTS.md.
 ```
+
+Your part: Hold the ring and say twenty things the way you really speak, fast and messy. Your words must show up as you say them, and the first change must come about a second after you stop. If it mishears you, write down the exact words.
+
+### S18A Live talk
+
+Runs on: any machine
+
+```
+Do session S18A ("Live talk") from docs/BUILD_PLAN.md.
+Read AGENTS.md and docs/STATE.md first, then the parts of docs/PRODUCT.md, docs/DESIGN.md and docs/ARCHITECTURE.md that this session touches.
+Open a draft pull request early. Build only what S18A lists. If something is unclear or a doc looks wrong, stop and ask me.
+You are done when every line under "Pass" for S18A is true and you have shown the proof listed in AGENTS.md.
+```
+
+Your part: Talk to it for two minutes like you talk to a voice assistant. Interrupt it. Change your mind. Ask it to open a space, move things, sort and lay out. Write down every time it misheard, did the wrong thing or was slow. That list is the next rework session.
 
 ## Stage 4. Home and first run
 
@@ -387,7 +428,7 @@ End by writing in docs/STATE.md the exact steps for me to test this on my own Ma
 You are done when every line under "Pass" for S27 is true and you have shown the proof listed in AGENTS.md.
 ```
 
-Your part: On your MacBook: hold Right Option and say the 60 sentences. Record how many worked.
+Your part: On your MacBook: hold Right Option and say forty of the requests in your own voice, then double tap it and hold a short conversation. Record how many worked.
 
 ### S27A Catch
 
@@ -402,6 +443,19 @@ You are done when every line under "Pass" for S27A is true and you have shown th
 ```
 
 Your part: Try Catch three times on your own Mac: a PDF open in Preview, a tab in Safari, two files selected in Finder. Say where each should go. Check that each lands in the right space, that Undo takes it back, and that the files did not move. Write what happened in `docs/STATE.md`.
+
+### S28A The relay and accounts
+
+Runs on: any machine
+
+```
+Do session S28A ("The relay and accounts") from docs/BUILD_PLAN.md.
+Read AGENTS.md and docs/STATE.md first, then the parts of docs/PRODUCT.md, docs/DESIGN.md and docs/ARCHITECTURE.md that this session touches.
+Open a draft pull request early. Build only what S28A lists. If something is unclear or a doc looks wrong, stop and ask me.
+You are done when every line under "Pass" for S28A is true and you have shown the proof listed in AGENTS.md.
+```
+
+Your part: The agent will ask which host to use for the small server and will need you to create that account. After that, sign in to Seoul on a second Mac user account and talk to it. No key should be on that account anywhere.
 
 ### S28 Release build
 
@@ -482,18 +536,18 @@ You are done when every line under "Pass" for S33 is true and you have shown the
 
 ## Stage 8. Handed off
 
-### S34 Planner with a key
+### S34 The simpler mode
 
 Runs on: any machine
 
 ```
-Do session S34 ("Planner with a key") from docs/BUILD_PLAN.md.
+Do session S34 ("The simpler mode") from docs/BUILD_PLAN.md.
 Read AGENTS.md and docs/STATE.md first, then the parts of docs/PRODUCT.md, docs/DESIGN.md and docs/ARCHITECTURE.md that this session touches.
 Open a draft pull request early. Build only what S34 lists. If something is unclear or a doc looks wrong, stop and ask me.
 You are done when every line under "Pass" for S34 is true and you have shown the proof listed in AGENTS.md.
 ```
 
-Your part: Add your model key in Seoul's settings and try ten spoken commands yourself.
+Your part: Turn Wi-Fi off and use Seoul for five minutes. Hold to talk and say "add", "move" and "find" requests. Nothing should look broken. Turn Wi-Fi back on and watch the waiting things get sorted.
 
 ### S35 Tasks
 
@@ -533,19 +587,19 @@ You are done when every line under "Pass" for S37 is true and you have shown the
 
 Your part: On your MacBook: take a screenshot and pick a photo, and confirm both arrive in Just in.
 
-### S38 The Mac's own model
+### S38 Model check-up
 
-Runs on: **a Mac**
+Runs on: any machine
 
 ```
-Do session S38 ("The Mac's own model") from docs/BUILD_PLAN.md.
+Do session S38 ("Model check-up") from docs/BUILD_PLAN.md.
 Read AGENTS.md and docs/STATE.md first, then the parts of docs/PRODUCT.md, docs/DESIGN.md and docs/ARCHITECTURE.md that this session touches.
 Open a draft pull request early. Build only what S38 lists. If something is unclear or a doc looks wrong, stop and ask me.
 End by writing in docs/STATE.md the exact steps for me to test this on my own Mac, and what I should see.
 You are done when every line under "Pass" for S38 is true and you have shown the proof listed in AGENTS.md.
 ```
 
-Your part: On your MacBook: run the sentence set by voice with the on-device model and record the count.
+Your part: Read the before and after numbers the agent writes in `docs/STATE.md`. If any number got worse after a switch, tell it to switch that role back.
 
 ## Stage 10. Finish
 

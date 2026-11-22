@@ -1,8 +1,8 @@
 # Seoul: build plan
 
-45 sessions in 11 stages and three releases: S00 to S41, plus S01A, S15A and S27A, which were added on Nov 22, 2026 when the look changed, Catch joined the plan and sorting became automatic. One session is one slice of work, about 90 minutes to 3 hours for a person. Do them in order. Do not start a session until the one before it is merged. Expect about one rework session for every three planned.
+49 sessions in 11 stages and three releases: S00 to S41, plus S01A, S12A, S15A, S17A, S18A, S27A and S28A, which were added on Nov 22, 2026 when the look changed, Catch joined the plan, sorting became automatic, and voice and intelligence moved to the strongest online models. One session is one slice of work, about 90 minutes to 3 hours for a person. Do them in order. Do not start a session until the one before it is merged. Expect about one rework session for every three planned.
 
-Sessions S07, S23 to S28, S27A and S36 to S38 build the Swift shell and need a Mac with the Xcode command line tools. With an agent that runs on the owner's Mac, every session can run there. With a cloud agent, those sessions need a macOS machine and every other session runs on Linux. The ready-to-paste prompt for each session is in `PROMPTS.md`.
+Sessions S07, S23 to S28, S27A, S36 and S37 build the Swift shell and need a Mac (S28A does not) with the Xcode command line tools. With an agent that runs on the owner's Mac, every session can run there. With a cloud agent, those sessions need a macOS machine and every other session runs on Linux. The ready-to-paste prompt for each session is in `PROMPTS.md`.
 
 The look is the one in `docs/DESIGN.md` and `design/reference/` as of Nov 22, 2026. Session S01 was built against the earlier look. S01A brings it in line. Read DESIGN.md's five rules before any session that touches a screen.
 
@@ -81,7 +81,10 @@ Pass: tests for edit, check, uncheck, nest, open and climb, each undone cleanly.
 **S12 Arrivals.** The `arrivals` table, the Just in screen with the arrival summary, previews and extracted text, arrivals from paste and drop, sample arrivals on `demo`.
 Pass: the summary block and top bar match `justin.png` (those regions only).
 
-**S13 Duplicates and understanding.** The Worker that turns an arrival into facts: text, a preview picture, a text vector, a picture vector for anything with a picture, taken at and place for photos, source and what arrived with it. The `embeddings` table with its kind. Duplicate rules for addresses, files and pictures. A labelled set of 300 arrivals in `app/test/fixtures/arrivals/`, at least 80 of them photos and screenshots, written before the code and not edited afterwards. Each has the space it belongs to, or "new space" with a group name, or "none".
+**S12A Models.** Everything under Models in ARCHITECTURE.md except the relay. The `models` interface with its roles, `roles.ts`, one adapter for the gateway (`fast`, `main`, `deep`, `embed`) and one for `ears`, keys from `app/.env.local` with an example file, the recorded mode with fixtures, timeouts and the retry, the cost meter in settings. First read the current model and pricing pages and a current leaderboard for every role and write the picks in `docs/STATE.md`.
+Pass: `npm run check` passes with no network. A script run by hand calls each role once for real and prints the reply, the time and the cost. Swapping a role's model is a one-line change, shown by a test. No key appears in the repository, checked by a script.
+
+**S13 Duplicates and understanding.** The Worker that turns an arrival into facts: text, a preview picture, the reading by the `fast` role, vectors from the `embed` role for its text and its picture, taken at and place for photos, source and what arrived with it. The `embeddings` table with its kind. Duplicate rules for addresses, files and pictures. A labelled set of 300 arrivals in `app/test/fixtures/arrivals/`, at least 80 of them photos and screenshots, written before the code and not edited afterwards. Each has the space it belongs to, or "new space" with a group name, or "none".
 Pass: on the set, zero wrong duplicate calls and at least 90% of real duplicates found. Typing a word finds the fixture photos that show it, at least 8 of the top 10 right on ten test words. A test prints all three numbers.
 
 **S14 Sorting on its own.** Everything under "Scoring", "Three bands", "New spaces", "Names" and "Reasons" in ARCHITECTURE.md. The two bars live in one file and are set from the set. The full Just in screen.
@@ -98,11 +101,17 @@ Pass: on a fixture of 12 spaces the picked cover is one of the two the owner mar
 **S16 Find.** The command bar on Cmd K and from Find in the dock. Text search over every thing. Picking a result flies the board to it and rings it. The bar also lists commands.
 Pass: a test seeds 10,000 things and every keystroke answers in under 100ms on the CI machine.
 
-**S17 Typed commands.** The dock's result pill takes typing. Tool schemas from the allowlist. The rule planner for add, move, group, name, connect and find. The result line with Undo. The chooser when a request is unclear.
-Pass: `app/test/fixtures/sentences-60.json`, written first and not edited afterwards, runs through the planner. At least 50 produce the expected commands and every other one opens the chooser and changes nothing.
+**S17 The agent.** Everything under "The agent" in ARCHITECTURE.md. The loop, the view, tools exported from the allowlist, the new actions for going places, `section.sort`, `thing.read`, `ask.choose`, the rules for "this" and "somewhere", one request as one Undo. The dock's pill takes typing and shows what was done with Undo.
+Pass: `app/test/fixtures/requests-150.json`, written first and not edited afterwards, holds 150 requests in plain human words with the workspace each starts from and the result each must end in: 40 going places, 40 doing, 30 sorting, 20 with "this" or "somewhere", 20 unclear or impossible. On recorded replies at least 135 end in the right result, every unclear one offers choices and changes nothing, and none of the 150 moves a thing it was not asked to move. A planted instruction inside a page's text is ignored. The owner tries twenty requests of their own and writes down how many worked.
 
-**S18 Ears.** Hold the voice mark in the dock to talk. The dock becomes the result pill. Moonshine in a Worker with words appearing in chunks. States for no microphone, permission refused and model still loading.
-Pass: matches `voice.png`. A recorded clip in the fixtures is transcribed and runs the right commands end to end in Chromium.
+**S17A Laying out on request.** `board.arrange` with every arrangement under "Laying out on request" in ARCHITECTURE.md, the engine that enforces the spacing rules, sizes that can change, the fly to the result, the motion from "When Seoul acts" in DESIGN.md.
+Pass: for each arrangement a test checks that nothing overlaps, spacing follows DESIGN.md, nothing outside the scope moved, and Undo gives a pixel-identical board. 30 layout requests in plain words ("make this a timeline", "photos big on the left, notes on the right") run on recorded replies and at least 26 give the arrangement the fixture names. 300 cards rearrange without a dropped frame in the speed script.
+
+**S18 Hold to talk.** Hold the voice mark in the dock. The `ears` role streams words into the pill as they are said. On release the text goes to the agent. The result pill. States for no microphone, permission refused, no network.
+Pass: matches `voice.png`. Recorded clips in the fixtures, including one with an accent and one that switches language halfway, run the right commands end to end in Chromium on recorded replies. The owner speaks twenty requests on a real connection, and words appear within 200ms and the first change within 1.5 seconds of the last word, measured and written in `docs/STATE.md`.
+
+**S18A Live talk.** Everything under "Live talk" in ARCHITECTURE.md. The `voice` role with Seoul's agent as its backend, the open pill with words both ways, interrupting, one short spoken sentence when it helps, the three ways to end, the "Answer out loud" switch. Read the provider's current docs for full-duplex sessions and for handing work to a backend first.
+Pass: a recorded session with a pause, an interruption and a correction ends in the right result. Nothing longer than one sentence is ever spoken, checked by a test on the prompt and the replies. The owner holds a two minute conversation that opens a space, moves things, sorts a section and lays it out, and writes down what went wrong.
 
 ## Stage 4. Home and first run
 
@@ -132,11 +141,14 @@ Pass: unit tests cover allowed, refused and "not right now". The owner confirms 
 **S26 Pick up.** A space remembers its tabs, files and apps. One action reopens them with NSWorkspace. The interface says apps are opened, not that windows are restored.
 Pass: tests on a fake workspace service. The owner confirms on a real Mac.
 
-**S27 Voice on the Mac.** Hold Right Option. SpeechAnalyzer as Ears with Moonshine as fallback.
-Pass: it builds, the fallback is tested. The owner runs the 60 sentences by voice and records the pass count.
+**S27 Voice on the Mac.** Hold Right Option for hold to talk and double tap it for live talk, from anywhere on the Mac while Seoul is running. The microphone through the shell to the same `ears` and `voice` roles.
+Pass: it builds. Unit tests cover the key handling and every permission state. The owner runs forty of the fixture requests by voice and records the pass count.
 
-**S27A Catch.** Everything under Catch in ARCHITECTURE.md and DESIGN.md. A system-wide shortcut, Option Space by default and changeable. A panel at the top center of the screen that does not take focus from the app in front. What is in front: the current tab of Safari, Chrome or Dia, the files selected in Finder, the document of the front window. Say or type where it goes, through the same Ears and Planner. The result with Undo for 6 seconds. "Nothing to add here" with "Add a screenshot". Each permission asked for when it is first needed, with every refusal state.
+**S27A Catch.** Everything under Catch in ARCHITECTURE.md and DESIGN.md. A system-wide shortcut, Option Space by default and changeable. A panel at the top center of the screen that does not take focus from the app in front. What is in front: the current tab of Safari, Chrome or Dia, the files selected in Finder, the document of the front window. Say or type where it goes, through the same ears and agent. "Add this somewhere" with no place named lets Seoul pick. The result with Undo for 6 seconds. "Nothing to add here" with "Add a screenshot". Each permission asked for when it is first needed, with every refusal state.
 Pass: unit tests for each reader on fake data and for every refusal state. The pill matches `catch.png` (compare the pill region only). The owner confirms on a real Mac that a PDF open in Preview, a tab in Safari and two files selected in Finder each land in the space and section that were named, that Undo removes them, and that the files themselves did not move. The owner records it in `docs/STATE.md`.
+
+**S28A The relay and accounts.** The small server from Models in ARCHITECTURE.md: it holds the provider keys, signs people in, hands the app short-lived tokens, counts use per person and stops at the plan's allowance. The app's release build talks only to the relay. Ask the owner which host to use before starting.
+Pass: a release build contains no provider key, checked by a script. A person over the allowance gets one plain sentence and the simpler mode, not an error. The owner signs in on a clean Mac account and talks to Seoul.
 
 **S28 Release build.** Signing and notarizing steps scripted, recovery after a crash, backup on the Mac, a plain download page.
 Pass: a notarized build installs on a clean Mac account, checked by the owner.
@@ -166,10 +178,10 @@ Pass: an embedded list checked in the note is checked on the board, proved by a 
 
 ## Stage 8. Handed off
 
-**S34 Planner with a key.** Settings to add a key, kept the way the Security section of ARCHITECTURE.md says. The hosted planner behind the same interface. The line that says what is sent.
-Pass: the 60 sentences plus 40 harder ones run against recorded provider replies and the pass count is printed. Without a key nothing outside settings mentions one.
+**S34 The simpler mode.** What Seoul does with no network: the Mac's SpeechAnalyzer or Moonshine as `ears`, a small local model for vectors, the rule matcher for six verbs, the quiet line "Offline. Simpler mode.", and names and readings redone when the network is back.
+Pass: with the network off, hold to talk still runs the six verbs, new things still arrive and wait, and nothing shows an error. With it back on, waiting things get sorted within a minute.
 
-**S35 Tasks.** The task thing and its states, starting one from the pill, the runner, results as cards with sources, Stop, the card on Home and the "Doing for you" list from the dock.
+**S35 Tasks.** The task thing and its states, starting one from the pill or by voice, the runner on the `deep` role, results as cards with sources, Stop, the card on Home and the "Doing for you" list from the dock.
 Pass: on recorded replies a task goes working, waiting, done and adds three cards. A test proves a task cannot edit or remove anything and that instructions hidden in fetched text are ignored.
 
 ## Stage 9. More ways in (runs on macOS)
@@ -177,11 +189,11 @@ Pass: on recorded replies a task goes working, waiting, done and adds three card
 **S36 A watched folder.** Pick a folder, keep access with a bookmark, new files arrive in Just in.
 Pass: a hash of the folder before and after a full run is identical.
 
-**S37 Photos and screenshots.** The system photo picker, the screenshot folder. Vision reads the text inside each picture and what it shows, and both join the thing's facts. New photos and screenshots arrive in Just in and sort on their own like everything else.
-Pass: tests on fixture images. On the photo part of the labelled set, the share added on their own to the right space is higher with Vision than without. The owner confirms on a real Mac with twenty of their own photos.
+**S37 Photos and screenshots.** The system photo picker, the screenshot folder. Each picture gets the same reading and vectors as any arrival. New photos and screenshots arrive in Just in and sort on their own like everything else.
+Pass: tests on fixture images. The owner confirms on a real Mac with twenty of their own photos.
 
-**S38 The Mac's own model.** The on-device model as a Planner, for the names of new spaces and sections, and on macOS 27 and later for a one-line description of each photo, which joins the thing's facts. Each with fallback. Read Apple's current Foundation Models documentation first. It changed in macOS 27.
-Pass: it builds and falls back cleanly on a Mac without the model. The owner runs the sentence set and records the count, and reads twenty generated names and descriptions.
+**S38 Model check-up.** Models move fast, so do this again before version 1.0. For every role read the current model and pricing pages and a current leaderboard. Where a better model exists, switch the role, refresh the recordings, rerun every fixture and write the old and new numbers and prices in `docs/STATE.md`.
+Pass: every fixture number is equal or better than before the switch, or the role is switched back.
 
 ## Stage 10. Finish
 
