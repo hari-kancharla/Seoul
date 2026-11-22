@@ -125,9 +125,9 @@ All nine parts get built. The order puts first what only Seoul does.
 
 - **Release 1:** Board, Just in with Tidy (sorting on its own, new spaces, covers and previews picked by Seoul, learning from corrections), Home, Pick up, Find, undo everywhere, talking in any words by holding a key and in a live conversation, with going places, doing, sorting and laying out, each also possible by typing, export to plain files. On the Mac with real tabs and Catch, plus a web demo.
 - **Release 2:** Map, Notes with links between things.
-- **Release 3:** Handed off, a watched folder, photos and screenshots understood by the Mac itself (what a picture shows, the text inside it, its place and date), the simpler mode for when there is no network.
+- **Release 3:** Handed off, a watched folder, photos and screenshots as a source, the simpler mode for when there is no network.
 
-Not planned yet: sharing, sync between devices, iPhone and iPad apps, a Windows shell, plugins, a browser engine, always-on listening, spoken replies, agents that click around websites, anything that edits the person's files.
+Not planned yet: sharing, sync between devices, iPhone and iPad apps, a Windows shell, plugins, a browser engine, always-on listening, long spoken answers, agents that click around websites, anything that edits the person's files.
 
 ## Words
 
