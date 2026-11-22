@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Seoul Spike</title>
+    <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="type.css">
+    <link rel="stylesheet" href="page.css">
+  </head>
+  <body>
+    <main>
+      <h1>Mac spike</h1>
+
+      <section aria-labelledby="page-title">
+        <h2 id="page-title">Page</h2>
+        <p id="page-result" class="meta">Loading</p>
+      </section>
+
+      <section aria-labelledby="bridge-title">
+        <h2 id="bridge-title">Bridge</h2>
+        <p id="bridge-result" class="meta">Waiting for a reply</p>
+      </section>
+
+      <section aria-labelledby="tabs-title">
+        <div class="row">
+          <h2 id="tabs-title">Tabs</h2>
+          <button id="list-tabs" type="button">List tabs</button>
+        </div>
+        <p id="tabs-result" class="meta">Safari and Chrome tabs show here. Nothing is sent off this Mac.</p>
+        <div id="tabs-list"></div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
